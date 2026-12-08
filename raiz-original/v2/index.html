@@ -1,0 +1,691 @@
+<title>Cardápio Casa Brasa</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,600;1,9..144,300;1,9..144,500&family=Figtree:wght@400;500;600;700&family=DM+Mono:wght@400;500&display=swap">
+<script type="module" src="https://cdn.jsdelivr.net/npm/@google/model-viewer@3.5.0/dist/model-viewer.min.js"></script>
+<style>
+/* Layout: noite de restaurante — mundo único escuro, iluminado pela brasa. Cabeçalho fixo, vitrine 3D no topo,
+   grade de pratos (pizza em destaque largo), ficha do prato em tela cheia, sacola de pedido flutuante. */
+:root {
+  --carvao: #15110e;
+  --carvao-2: #1d1713;
+  --painel: #241c17;
+  --painel-2: #2d231d;
+  --linha: #3b2f27;
+  --texto: #f4e9da;
+  --fumo: #b7a594;
+  --fumo-2: #8d7c6c;
+  --brasa: #ff7b35;
+  --brasa-funda: #c7401c;
+  --latao: #e4c08a;
+  --font-display: "Fraunces", Georgia, "Times New Roman", serif;
+  --font-body: "Figtree", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "DM Mono", ui-monospace, Consolas, monospace;
+  --raio: 20px;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body {
+  background: var(--carvao); color: var(--texto); font-family: var(--font-body); font-size: 15px; line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 60; background: var(--carvao); }
+button { font: inherit; color: inherit; }
+button:focus-visible, a:focus-visible { outline: 2px solid var(--latao); outline-offset: 3px; }
+.wrap {
+  max-width: 1240px; margin: 0 auto;
+  padding-left: max(18px, env(safe-area-inset-left, 0px));
+  padding-right: max(18px, env(safe-area-inset-right, 0px));
+}
+.mono { font-family: var(--font-mono); font-size: 11.5px; letter-spacing: .08em; text-transform: uppercase; }
+
+/* ---------- topo ---------- */
+.topbar { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 50; background: color-mix(in srgb, var(--carvao) 88%, transparent); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-bottom: 1px solid var(--linha); }
+.topbar .wrap { display: flex; align-items: center; gap: 14px; padding-block: 12px; }
+.logo { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--texto); }
+.logo svg { width: 30px; height: 30px; flex: none; }
+.logo b { font-family: var(--font-display); font-weight: 500; font-size: 21px; letter-spacing: -.01em; }
+.mesa { margin-left: auto; color: var(--fumo); border: 1px solid var(--linha); border-radius: 999px; padding: 5px 11px; white-space: nowrap; }
+.sacola-btn { position: relative; display: inline-flex; align-items: center; gap: 8px; background: var(--painel); border: 1px solid var(--linha); border-radius: 999px; padding: 7px 14px 7px 11px; cursor: pointer; white-space: nowrap; }
+.sacola-btn svg { width: 18px; height: 18px; }
+.sacola-btn .qtd { min-width: 20px; height: 20px; border-radius: 999px; background: var(--brasa); color: #1d0d04; font: 600 12px var(--font-body); display: inline-grid; place-items: center; padding: 0 6px; }
+
+/* ---------- vitrine ---------- */
+.vitrine { position: relative; overflow: hidden; }
+.vitrine .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr); gap: 28px; align-items: center; padding-block: 44px 36px; }
+.vitrine h1 { font-family: var(--font-display); font-weight: 300; font-size: clamp(42px, 7.2vw, 88px); line-height: .96; letter-spacing: -.025em; margin: 14px 0 18px; text-wrap: balance; font-variation-settings: "opsz" 144; }
+.vitrine h1 em { font-style: italic; font-weight: 300; color: var(--latao); }
+.vitrine .lede { color: var(--fumo); font-size: 17px; max-width: 46ch; margin: 0 0 26px; }
+.eyebrow { color: var(--brasa); display: inline-flex; align-items: center; gap: 10px; }
+.eyebrow::before { content: ""; width: 26px; height: 1px; background: currentColor; }
+.cta { display: flex; flex-wrap: wrap; gap: 10px; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 9px; border-radius: 14px; padding: 13px 18px; font-weight: 600; font-size: 15px; cursor: pointer; border: 1px solid transparent; text-decoration: none; transition: transform .15s ease, background .15s ease, border-color .15s ease; white-space: nowrap; }
+.btn:active { transform: translateY(1px); }
+.btn svg { width: 18px; height: 18px; flex: none; }
+.btn-brasa { background: linear-gradient(180deg, var(--brasa), var(--brasa-funda)); color: #1e0b03; box-shadow: 0 8px 26px -10px rgba(255, 110, 40, .7); }
+.btn-brasa:hover { filter: brightness(1.06); }
+.btn-linha { background: transparent; color: var(--texto); border-color: var(--linha); }
+.btn-linha:hover { border-color: var(--fumo-2); background: var(--painel); }
+.fatos { display: flex; flex-wrap: wrap; gap: 10px 26px; margin-top: 30px; color: var(--fumo); }
+.fatos span b { display: block; font-family: var(--font-display); font-weight: 500; font-size: 26px; text-transform: none; letter-spacing: 0; color: var(--texto); }
+
+.palco-hero { position: relative; aspect-ratio: 1 / 1; max-width: 100%; border-radius: 28px; overflow: hidden;
+  background: radial-gradient(60% 55% at 50% 62%, #4a2414 0%, #2a1710 45%, var(--carvao) 78%); border: 1px solid var(--linha); }
+.palco-hero canvas.faiscas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.palco-hero model-viewer { position: absolute; inset: 0; width: 100%; height: 100%; }
+.palco-hero .legenda { position: absolute; left: 18px; right: 18px; bottom: 16px; display: flex; justify-content: space-between; align-items: end; gap: 12px; pointer-events: none; }
+.palco-hero .legenda b { font-family: var(--font-display); font-weight: 500; font-size: 20px; display: block; }
+.palco-hero .legenda span { color: var(--fumo); }
+
+model-viewer { --poster-color: transparent; --progress-bar-color: var(--brasa); --progress-bar-height: 2px; background: transparent; }
+.pino { --c: var(--latao); display: flex; align-items: center; gap: 8px; background: none; border: 0; padding: 0; cursor: pointer; transform: translate(-11px, -11px); }
+.pino .ponto { width: 22px; height: 22px; border-radius: 50%; background: rgba(21, 17, 14, .82); border: 1.5px solid var(--c); color: var(--c); font: 500 11px var(--font-mono); display: grid; place-items: center; flex: none; box-shadow: 0 0 0 4px rgba(228, 192, 138, .14); }
+.pino .rotulo { background: rgba(21, 17, 14, .86); border: 1px solid var(--linha); border-radius: 8px; padding: 4px 9px; font-size: 12.5px; white-space: nowrap; color: var(--texto); opacity: 0; transform: translateX(-4px); transition: opacity .2s ease, transform .2s ease; pointer-events: none; }
+.pino.ativo .rotulo, .mostrar-rotulos .pino .rotulo, .pino:hover .rotulo { opacity: 1; transform: none; }
+.pino.ativo .ponto { background: var(--latao); color: #1e1408; }
+.pino[data-visible="false"] { opacity: .25; }
+.medida { display: none; background: var(--latao); color: #1e1408; font: 500 11.5px var(--font-mono); padding: 3px 8px; border-radius: 6px; border: 0; white-space: nowrap; pointer-events: none; }
+.com-medidas .medida { display: block; }
+
+/* ---------- filtros ---------- */
+.filtros { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 61px); z-index: 40; background: color-mix(in srgb, var(--carvao) 92%, transparent); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid var(--linha); }
+.filtros .wrap { display: flex; gap: 8px; overflow-x: auto; padding-block: 12px; scrollbar-width: none; }
+.filtros .wrap::-webkit-scrollbar { display: none; }
+.filtros button { flex: none; border: 1px solid var(--linha); background: transparent; color: var(--fumo); padding: 8px 15px; border-radius: 999px; cursor: pointer; font-weight: 500; font-size: 14px; }
+.filtros button[aria-pressed="true"] { background: var(--texto); color: var(--carvao); border-color: var(--texto); }
+
+/* ---------- cardápio ---------- */
+.cardapio-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 12px; padding-block: 44px 22px; }
+.cardapio-head h2 { font-family: var(--font-display); font-weight: 300; font-size: clamp(32px, 4.6vw, 52px); line-height: 1; margin: 0; letter-spacing: -.02em; }
+.cardapio-head h2 em { font-style: italic; color: var(--latao); }
+.cardapio-head p { margin: 0; color: var(--fumo); max-width: 44ch; }
+.grade { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; padding-bottom: 30px; }
+.prato { display: flex; flex-direction: column; background: linear-gradient(180deg, var(--painel) 0%, var(--carvao-2) 100%); border: 1px solid var(--linha); border-radius: var(--raio); overflow: hidden; min-width: 0; }
+.prato.largo { grid-column: 1 / -1; flex-direction: row; }
+.prato.largo .palco { flex: 1.25; aspect-ratio: auto; min-height: 420px; }
+.prato.largo .info { flex: 1; justify-content: center; padding: 34px; }
+.palco { position: relative; aspect-ratio: 5 / 4; max-width: 100%;
+  background: radial-gradient(70% 60% at 50% 58%, #3a2a20 0%, #241b16 52%, #18120f 100%); }
+.palco model-viewer { position: absolute; inset: 0; width: 100%; height: 100%; }
+.palco .selo { position: absolute; top: 14px; left: 14px; z-index: 2; background: rgba(21, 17, 14, .78); border: 1px solid var(--linha); border-radius: 999px; padding: 5px 10px; color: var(--latao); }
+.palco .gira { position: absolute; top: 14px; right: 14px; z-index: 2; display: inline-flex; align-items: center; gap: 6px; color: var(--fumo); background: rgba(21, 17, 14, .6); border-radius: 999px; padding: 5px 10px; pointer-events: none; }
+.palco .gira svg { width: 14px; height: 14px; }
+.regua { position: absolute; left: 16px; right: 16px; bottom: 12px; z-index: 2; pointer-events: none; display: grid; gap: 4px; }
+.regua svg { width: 100%; height: 14px; display: block; overflow: visible; }
+.regua .rot { display: flex; justify-content: space-between; color: var(--fumo); }
+.regua .rot b { color: var(--latao); font-weight: 500; }
+.info { padding: 22px 22px 22px; display: flex; flex-direction: column; gap: 10px; flex: 1; min-width: 0; }
+.info .cat { color: var(--brasa); }
+.linha-titulo { display: flex; justify-content: space-between; align-items: baseline; gap: 14px; }
+.info h3 { font-family: var(--font-display); font-weight: 500; font-size: 27px; line-height: 1.08; margin: 0; letter-spacing: -.01em; text-wrap: balance; }
+.preco { font-family: var(--font-display); font-weight: 500; font-size: 22px; white-space: nowrap; font-variant-numeric: tabular-nums; color: var(--latao); }
+.preco small { font-family: var(--font-body); font-size: 12px; color: var(--fumo); font-weight: 500; margin-left: 4px; }
+.info p.desc { color: var(--fumo); margin: 0; }
+.meta { display: flex; flex-wrap: wrap; gap: 6px; }
+.meta span { border: 1px solid var(--linha); border-radius: 999px; padding: 3px 10px; color: var(--fumo); font-size: 12.5px; }
+.acoes { display: flex; gap: 8px; margin-top: auto; padding-top: 8px; flex-wrap: wrap; }
+.acoes .btn { flex: 1 1 140px; padding: 12px 14px; }
+
+/* ---------- como funciona ---------- */
+.como { border-top: 1px solid var(--linha); margin-top: 26px; }
+.como .wrap { padding-block: 48px 64px; display: grid; gap: 28px; }
+.como h2 { font-family: var(--font-display); font-weight: 300; font-size: clamp(28px, 3.6vw, 40px); margin: 0; letter-spacing: -.015em; }
+.passos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+.passo { border: 1px solid var(--linha); border-radius: var(--raio); padding: 22px; display: grid; gap: 10px; align-content: start; background: var(--carvao-2); min-width: 0; }
+.passo svg { width: 40px; height: 40px; color: var(--latao); }
+.passo h3 { margin: 0; font-size: 17px; font-weight: 600; }
+.passo p { margin: 0; color: var(--fumo); font-size: 14px; }
+.rodape { color: var(--fumo-2); font-size: 13px; border-top: 1px solid var(--linha); }
+.rodape .wrap { padding-block: 22px calc(30px + 70px); }
+
+/* ---------- ficha do prato ---------- */
+.ficha { position: fixed; inset: 0; z-index: 80; display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(340px, 1fr); background: var(--carvao); opacity: 0; pointer-events: none; transition: opacity .25s ease; }
+.ficha.aberta { opacity: 1; pointer-events: auto; }
+.ficha .palco-ficha { position: relative; background: radial-gradient(60% 55% at 50% 58%, #3d2519 0%, #20160f 55%, #120e0b 100%); min-height: 0; }
+.ficha .palco-ficha model-viewer { position: absolute; inset: 0; width: 100%; height: 100%; }
+.ficha .ferramentas { position: absolute; left: max(16px, env(safe-area-inset-left, 0px)); bottom: calc(16px + env(safe-area-inset-bottom, 0px)); display: flex; gap: 8px; flex-wrap: wrap; z-index: 3; }
+.chip-btn { border: 1px solid var(--linha); background: rgba(21, 17, 14, .8); color: var(--texto); padding: 8px 13px; border-radius: 999px; cursor: pointer; display: inline-flex; align-items: center; gap: 7px; font-size: 13.5px; font-weight: 500; }
+.chip-btn svg { width: 16px; height: 16px; }
+.chip-btn[aria-pressed="true"] { background: var(--latao); color: #1e1408; border-color: var(--latao); }
+.fechar { position: absolute; top: calc(14px + env(safe-area-inset-top, 0px)); left: max(14px, env(safe-area-inset-left, 0px)); z-index: 4; width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--linha); background: rgba(21, 17, 14, .85); display: grid; place-items: center; cursor: pointer; }
+.fechar svg { width: 20px; height: 20px; }
+.ficha .painel { overflow-y: auto; border-left: 1px solid var(--linha); background: var(--carvao-2); padding: calc(30px + env(safe-area-inset-top, 0px)) max(28px, env(safe-area-inset-right, 0px)) calc(28px + env(safe-area-inset-bottom, 0px)) 30px; display: flex; flex-direction: column; gap: 18px; }
+.painel h2 { font-family: var(--font-display); font-weight: 400; font-size: clamp(30px, 3.2vw, 42px); line-height: 1.02; margin: 0; letter-spacing: -.02em; text-wrap: balance; }
+.painel .desc { color: var(--fumo); margin: 0; }
+.bloco { border-top: 1px solid var(--linha); padding-top: 16px; display: grid; gap: 10px; }
+.bloco > .mono { color: var(--fumo-2); }
+.ingredientes { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+.ingredientes button { width: 100%; display: flex; align-items: center; gap: 12px; background: transparent; border: 1px solid transparent; border-radius: 12px; padding: 8px 10px; cursor: pointer; text-align: left; }
+.ingredientes button:hover { background: var(--painel); }
+.ingredientes button[aria-pressed="true"] { background: var(--painel); border-color: var(--linha); }
+.ingredientes .n { width: 24px; height: 24px; border-radius: 50%; border: 1.5px solid var(--latao); color: var(--latao); display: grid; place-items: center; font: 500 11px var(--font-mono); flex: none; }
+.ingredientes button[aria-pressed="true"] .n { background: var(--latao); color: #1e1408; }
+.ingredientes small { display: block; color: var(--fumo); font-size: 12.5px; }
+.dims { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.dims div { background: var(--painel); border: 1px solid var(--linha); border-radius: 12px; padding: 10px 12px; }
+.dims .mono { color: var(--fumo-2); font-size: 10.5px; }
+.dims b { display: block; font-family: var(--font-display); font-weight: 500; font-size: 22px; font-variant-numeric: tabular-nums; }
+.nota-ar { color: var(--fumo); font-size: 13px; margin: 0; background: var(--painel); border: 1px dashed var(--linha); border-radius: 12px; padding: 10px 12px; }
+.comprar { display: flex; gap: 10px; align-items: stretch; margin-top: auto; padding-top: 6px; flex-wrap: wrap; }
+.stepper { display: inline-flex; align-items: center; border: 1px solid var(--linha); border-radius: 14px; overflow: hidden; }
+.stepper button { width: 44px; height: 46px; background: transparent; border: 0; cursor: pointer; font-size: 20px; }
+.stepper button:hover { background: var(--painel); }
+.stepper output { min-width: 30px; text-align: center; font-weight: 600; font-variant-numeric: tabular-nums; }
+.comprar .btn { flex: 1 1 200px; }
+
+/* ---------- sacola ---------- */
+.barra-pedido { position: fixed; z-index: 70; left: 50%; bottom: calc(16px + env(safe-area-inset-bottom, 0px)); transform: translate(-50%, 140%); transition: transform .3s cubic-bezier(.2, .8, .2, 1); width: min(560px, calc(100% - 32px)); }
+.barra-pedido.visivel { transform: translate(-50%, 0); }
+.barra-pedido button { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 12px; border: 0; border-radius: 18px; padding: 14px 18px; cursor: pointer; background: linear-gradient(180deg, var(--brasa), var(--brasa-funda)); color: #1e0b03; font-weight: 600; box-shadow: 0 18px 40px -16px rgba(255, 110, 40, .8); }
+.gaveta { position: fixed; z-index: 90; inset: 0; background: rgba(8, 6, 5, .6); opacity: 0; pointer-events: none; transition: opacity .25s ease; display: flex; justify-content: flex-end; }
+.gaveta.aberta { opacity: 1; pointer-events: auto; }
+.gaveta .lado { width: min(420px, 100%); height: 100%; background: var(--carvao-2); border-left: 1px solid var(--linha); padding: calc(24px + env(safe-area-inset-top, 0px)) max(22px, env(safe-area-inset-right, 0px)) calc(24px + env(safe-area-inset-bottom, 0px)) 22px; display: flex; flex-direction: column; gap: 16px; transform: translateX(30px); transition: transform .25s ease; }
+.gaveta.aberta .lado { transform: none; }
+.gaveta h2 { font-family: var(--font-display); font-weight: 400; font-size: 32px; margin: 0; }
+.itens { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; overflow-y: auto; }
+.itens li { display: flex; justify-content: space-between; gap: 12px; border-bottom: 1px solid var(--linha); padding-bottom: 12px; }
+.itens li small { display: block; color: var(--fumo); }
+.itens .valor { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.total { display: flex; justify-content: space-between; font-family: var(--font-display); font-size: 24px; margin-top: auto; }
+.aviso { position: fixed; z-index: 100; left: 50%; top: calc(80px + env(safe-area-inset-top, 0px)); transform: translate(-50%, -20px); opacity: 0; transition: all .25s ease; background: var(--texto); color: var(--carvao); padding: 11px 16px; border-radius: 12px; font-weight: 500; pointer-events: none; width: max-content; max-width: calc(100% - 32px); }
+.aviso.on { opacity: 1; transform: translate(-50%, 0); }
+.vazio { color: var(--fumo); margin: 0; }
+
+/* ---------- responsivo ---------- */
+@media (max-width: 960px) {
+  .vitrine .wrap { grid-template-columns: minmax(0, 1fr); padding-block: 26px 24px; }
+  .vitrine .palco-hero { order: -1; aspect-ratio: 4 / 3.4; }
+  .grade { grid-template-columns: minmax(0, 1fr); }
+  .prato.largo { flex-direction: column; }
+  .prato.largo .palco { aspect-ratio: 5 / 4; min-height: 0; flex: none; }
+  .prato.largo .info { padding: 22px; }
+  .passos { grid-template-columns: minmax(0, 1fr); }
+  .ficha { grid-template-columns: minmax(0, 1fr); grid-template-rows: 52vh minmax(0, 1fr); }
+  .ficha .painel { border-left: 0; border-top: 1px solid var(--linha); padding: 22px max(18px, env(safe-area-inset-right, 0px)) calc(22px + env(safe-area-inset-bottom, 0px)) max(18px, env(safe-area-inset-left, 0px)); }
+}
+@media (max-width: 520px) {
+  .mesa { display: none; }
+  .info .linha-titulo { flex-direction: column; gap: 2px; }
+  .sacola-btn { margin-left: auto; }
+  .dims b { font-size: 19px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ficha, .gaveta, .gaveta .lado, .barra-pedido, .aviso, .btn { transition: none; }
+}
+</style>
+
+<header class="topbar">
+  <div class="wrap">
+    <a class="logo" href="#topo" aria-label="Casa Brasa, voltar ao topo">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#c7401c"/><stop offset="1" stop-color="#ffb26b"/></linearGradient></defs><circle cx="16" cy="16" r="15" fill="none" stroke="#3b2f27"/><path d="M16 5c1.6 4 6.5 6.4 6.5 12.2A6.5 6.5 0 0 1 9.5 17.2c0-2.6 1.3-4.3 2.9-5.6-.2 2 .5 3.6 2 4.4C14 12 15 8.4 16 5Z" fill="url(#lg)"/><path d="M8 25.5h16" stroke="#e4c08a" stroke-width="1.4" stroke-linecap="round"/></svg>
+      <b>Casa Brasa</b>
+    </a>
+    <span class="mesa mono">Mesa 12</span>
+    <button type="button" class="sacola-btn" id="abrir-sacola" aria-label="Abrir seu pedido">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8L5 8Z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg>
+      Pedido <span class="qtd" id="qtd-topo">0</span>
+    </button>
+  </div>
+</header>
+
+<section class="vitrine" id="topo">
+  <div class="wrap">
+    <div>
+      <span class="eyebrow mono">Cardápio em 3D · tamanho real</span>
+      <h1>Veja o prato <em>antes</em> de pedir.</h1>
+      <p class="lede">Gire, aproxime e confira as medidas de cada prato. No celular, coloque o prato sobre a sua mesa em realidade aumentada, no tamanho em que ele chega da cozinha.</p>
+      <div class="cta">
+        <a class="btn btn-brasa" href="#cardapio">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg>
+          Ver o cardápio
+        </a>
+        <button type="button" class="btn btn-linha" data-abrir="hamburguer">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 7.5v9L12 21l8-4.5v-9z"/><path d="M4 7.5 12 12l8-4.5M12 12v9"/></svg>
+          Explorar o mais pedido
+        </button>
+      </div>
+      <div class="fatos mono">
+        <span><b>7</b>pratos em 3D</span>
+        <span><b>1:1</b>escala na AR</span>
+        <span><b>0</b>apps para instalar</span>
+      </div>
+    </div>
+    <div class="palco-hero">
+      <canvas class="faiscas" id="faiscas" aria-hidden="true"></canvas>
+      <model-viewer id="mv-hero" class="mostrar-rotulos" src="modelos/hamburguer.glb.wasm" alt="Hambúrguer Brasa em 3D, sobre tábua de madeira com fritas e maionese"
+        camera-controls touch-action="pan-y" auto-rotate auto-rotate-delay="0" rotation-per-second="14deg"
+        camera-orbit="28deg 68deg 0.6m" camera-target="-0.02m 0.06m 0m" field-of-view="30deg"
+        environment-image="neutral" exposure="1.08" shadow-intensity="1.2" shadow-softness="0.7" interaction-prompt="none">
+      </model-viewer>
+      <div class="legenda">
+        <div><b>Hambúrguer Brasa</b><span>Ø 11 cm · tábua 30 × 20 cm</span></div>
+        <span class="mono" style="color:var(--latao)">R$ 46,90</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<nav class="filtros" aria-label="Categorias do cardápio" id="cardapio">
+  <div class="wrap" id="filtros"></div>
+</nav>
+
+<main class="wrap">
+  <div class="cardapio-head">
+    <h2>O que sai da <em>brasa</em> hoje</h2>
+    <p>Cada prato abaixo é um modelo 3D com as medidas reais da porção. Toque em “Explorar em 3D” para ver os ingredientes de perto.</p>
+  </div>
+  <div class="grade" id="grade"></div>
+</main>
+
+<section class="como">
+  <div class="wrap">
+    <h2>Como funciona na mesa</h2>
+    <div class="passos">
+      <div class="passo">
+        <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="5" y="5" width="11" height="11" rx="1.5"/><rect x="24" y="5" width="11" height="11" rx="1.5"/><rect x="5" y="24" width="11" height="11" rx="1.5"/><path d="M9 9h3v3H9zM28 9h3v3h-3zM9 28h3v3H9z" fill="currentColor"/><path d="M24 24h4v4h-4zM31 24h4M24 31h4v4M31 31h4v4h-4"/></svg>
+        <h3>Escaneie o QR Code</h3>
+        <p>Cada mesa tem um QR Code. A câmera do celular abre o cardápio no navegador, já com o número da mesa.</p>
+      </div>
+      <div class="passo">
+        <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 7 9 13v14l11 6 11-6V13z"/><path d="M9 13l11 6 11-6M20 19v14"/><path d="M4 22a16 8 0 0 0 32 0" stroke-dasharray="2 3"/></svg>
+        <h3>Gire e confira</h3>
+        <p>Arraste para girar, use dois dedos para aproximar. Os ingredientes ficam marcados no próprio prato, com as medidas reais.</p>
+      </div>
+      <div class="passo">
+        <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="11" y="4" width="18" height="32" rx="3"/><path d="M17 31h6"/><ellipse cx="20" cy="22" rx="6" ry="2"/><path d="M15 21c0-4 2.2-7 5-7s5 3 5 7"/></svg>
+        <h3>Coloque na mesa</h3>
+        <p>“Ver na minha mesa” abre a câmera e posiciona o prato em escala 1:1. Dá para comparar o tamanho antes de pedir.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="rodape">
+  <div class="wrap">Casa Brasa é um restaurante fictício e os preços são de exemplo. Os pratos são modelos 3D gerados por código; no cardápio real, cada prato é escaneado por fotogrametria.</div>
+</footer>
+
+<!-- ficha do prato -->
+<div class="ficha" id="ficha" role="dialog" aria-modal="true" aria-labelledby="ficha-nome" aria-hidden="true">
+  <div class="palco-ficha" id="palco-ficha">
+    <button type="button" class="fechar" id="fechar-ficha" aria-label="Fechar">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
+    <model-viewer id="mv-ficha" alt="" camera-controls touch-action="none" environment-image="neutral" exposure="1.08"
+      shadow-intensity="1.2" shadow-softness="0.7" interaction-prompt="none" field-of-view="30deg" interpolation-decay="120"
+      ar ar-modes="webxr scene-viewer quick-look" ar-scale="fixed" ar-placement="floor">
+      <button slot="ar-button" hidden></button>
+    </model-viewer>
+    <div class="ferramentas">
+      <button type="button" class="chip-btn" id="btn-medidas" aria-pressed="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M3 17 17 3l4 4L7 21z"/><path d="M7 13l2 2M10 10l2 2M13 7l2 2"/></svg>
+        Medidas
+      </button>
+      <button type="button" class="chip-btn" id="btn-rotulos" aria-pressed="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="10" r="3"/><path d="M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11Z"/></svg>
+        Ingredientes
+      </button>
+      <button type="button" class="chip-btn" id="btn-reset">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.3-5.7"/><path d="M4 4v4h4"/></svg>
+        Centralizar
+      </button>
+    </div>
+  </div>
+  <aside class="painel">
+    <span class="mono" id="ficha-cat" style="color:var(--brasa)"></span>
+    <div class="linha-titulo"><h2 id="ficha-nome"></h2></div>
+    <div class="preco" id="ficha-preco"></div>
+    <p class="desc" id="ficha-desc"></p>
+    <div class="bloco">
+      <span class="mono">Ingredientes em destaque</span>
+      <ul class="ingredientes" id="ficha-ingr"></ul>
+    </div>
+    <div class="bloco">
+      <span class="mono">Medidas reais do modelo</span>
+      <div class="dims" id="ficha-dims">
+        <div><span class="mono">Largura</span><b>–</b></div>
+        <div><span class="mono">Profund.</span><b>–</b></div>
+        <div><span class="mono">Altura</span><b>–</b></div>
+      </div>
+    </div>
+    <div class="bloco">
+      <button type="button" class="btn btn-linha" id="btn-ar">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8V5a2 2 0 0 1 2-2h3M16 3h3a2 2 0 0 1 2 2v3M21 16v3a2 2 0 0 1-2 2h-3M8 21H5a2 2 0 0 1-2-2v-3"/><path d="M12 7 7.5 9.5v5L12 17l4.5-2.5v-5z"/></svg>
+        Ver na minha mesa
+      </button>
+      <p class="nota-ar" id="nota-ar" hidden>A realidade aumentada abre no celular (Android com ARCore ou iPhone). Aqui, gire o prato com o mouse e use “Medidas” para ver o tamanho.</p>
+    </div>
+    <div class="comprar">
+      <div class="stepper" aria-label="Quantidade">
+        <button type="button" id="menos" aria-label="Diminuir quantidade">−</button>
+        <output id="qtd-ficha">1</output>
+        <button type="button" id="mais" aria-label="Aumentar quantidade">+</button>
+      </div>
+      <button type="button" class="btn btn-brasa" id="adicionar">Adicionar</button>
+    </div>
+  </aside>
+</div>
+
+<!-- pedido -->
+<div class="barra-pedido" id="barra-pedido">
+  <button type="button" id="abrir-sacola-2"><span id="barra-resumo">0 itens</span><span>Ver pedido →</span></button>
+</div>
+<div class="gaveta" id="gaveta" aria-hidden="true">
+  <div class="lado" role="dialog" aria-modal="true" aria-labelledby="gaveta-titulo">
+    <div class="linha-titulo"><h2 id="gaveta-titulo">Seu pedido</h2><button type="button" class="fechar" style="position:static" id="fechar-gaveta" aria-label="Fechar pedido"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+    <span class="mono" style="color:var(--fumo)">Mesa 12</span>
+    <ul class="itens" id="itens"></ul>
+    <p class="vazio" id="vazio">Nenhum prato ainda. Abra um prato em 3D e toque em “Adicionar”.</p>
+    <div class="total"><span>Total</span><span id="total">R$ 0,00</span></div>
+    <button type="button" class="btn btn-brasa" id="enviar">Enviar para a cozinha</button>
+  </div>
+</div>
+<div class="aviso" id="aviso" role="status" aria-live="polite"></div>
+
+<script>
+const PRATOS = [
+  { id: "hamburguer", cat: "brasa", catNome: "Na brasa", nome: "Hambúrguer Brasa", preco: 46.9, selo: "Mais pedido",
+    desc: "Blend de 180 g selado na brasa, cheddar derretido, tomate, alface americana e pão brioche com gergelim. Acompanha fritas rústicas e maionese de ervas.",
+    meta: ["Blend 180 g", "Fritas 120 g", "~20 min"], regua: { v: 11, txt: "Ø do lanche" },
+    orbit: "28deg 68deg 0.55m", alvo: "-0.02m 0.055m 0m",
+    pontos: [
+      { p: "-0.05 0.109 0", n: "0 1 0", t: "Pão brioche com gergelim", d: "Assado na casa, tostado na manteiga" },
+      { p: "-0.1016 0.044 0.0516", n: "-0.7 0 0.7", t: "Cheddar derretido", d: "Duas fatias, derretidas na brasa" },
+      { p: "-0.05 0.042 0.06", n: "0 0 1", t: "Blend de 180 g", d: "Fraldinha e acém, ao ponto" },
+      { p: "0.022 0.064 0", n: "1 0 0", t: "Alface e tomate", d: "Folhas americanas e tomate maduro" },
+      { p: "0.085 0.04 0.03", n: "0 1 0", t: "Fritas rústicas", d: "Corte palito, porção de 120 g" },
+      { p: "0.085 0.047 -0.06", n: "0 1 0", t: "Maionese de ervas", d: "Feita na casa, 40 ml" }
+    ] },
+  { id: "picanha", cat: "brasa", catNome: "Na brasa", nome: "Picanha na Brasa", preco: 119.0, selo: "Serve 2",
+    desc: "400 g de picanha fatiada ao ponto com capa de gordura dourada e sal grosso, farofa de manteiga, vinagrete da casa e limão.",
+    meta: ["400 g", "Serve 2", "~30 min"], regua: { v: 36, txt: "Tábua" },
+    orbit: "-28deg 60deg 0.62m", alvo: "0m 0.025m 0m",
+    pontos: [
+      { p: "-0.155 0.044 0", n: "-0.66 0.75 0", t: "Picanha ao ponto", d: "Fatias de 1,4 cm, com sal grosso" },
+      { p: "-0.059 0.056 0.03", n: "0.75 0.66 0", t: "Capa de gordura", d: "Dourada direto na grelha" },
+      { p: "0.115 0.058 -0.05", n: "0 1 0", t: "Farofa de manteiga", d: "Com bacon e cheiro-verde" },
+      { p: "0.115 0.045 0.055", n: "0 1 0", t: "Vinagrete da casa", d: "Tomate, cebola e pimentão" },
+      { p: "0.035 0.048 -0.075", n: "0 0.9 0.4", t: "Limão-taiti", d: "Para finalizar à mesa" }
+    ] },
+  { id: "pizza", cat: "pizzas", catNome: "Pizzas", nome: "Pizza Margherita", preco: 72.0, selo: "Fermentação 48 h", largo: true,
+    desc: "Massa de longa fermentação assada no forno a lenha, molho de tomate pelado, mussarela fresca, tomate-cereja, parmesão e manjericão. Servida na pá de madeira.",
+    meta: ["8 pedaços", "Ø 35 cm", "~25 min"], regua: { v: 35, txt: "Ø da pizza" },
+    orbit: "18deg 50deg 0.85m", alvo: "0.04m 0.01m 0m",
+    pontos: [
+      { p: "0 0.034 0.168", n: "0 0.6 0.8", t: "Borda com pintas de forno", d: "Massa de fermentação natural" },
+      { p: "0 0.029 0", n: "0 1 0", t: "Mussarela fresca", d: "Rasgada à mão, 150 g" },
+      { p: "-0.03 0.031 0.06", n: "0 1 0", t: "Manjericão", d: "Colocado depois do forno" },
+      { p: "0.02 0.032 -0.06", n: "0 1 0", t: "Tomate-cereja assado", d: "Cortado ao meio" },
+      { p: "0.28 0.012 0", n: "0 1 0", t: "Pá de madeira", d: "A pizza chega à mesa nela" }
+    ] },
+  { id: "acai", cat: "bowls", catNome: "Bowls", nome: "Bowl de Açaí", preco: 31.5, selo: "Refrescante",
+    desc: "500 ml de açaí cremoso com banana, morangos, granola da casa, coco ralado, hortelã e um fio de leite condensado.",
+    meta: ["500 ml", "Ø 15 cm", "~8 min"], regua: { v: 15, txt: "Ø da tigela" },
+    orbit: "8deg 46deg 0.42m", alvo: "0.01m 0.045m 0.01m",
+    pontos: [
+      { p: "0.047 0.069 -0.002", n: "0 1 0", t: "Banana prata", d: "Em rodelas" },
+      { p: "0.0084 0.072 0.0432", n: "0 1 0", t: "Morangos frescos", d: "Cortados ao meio" },
+      { p: "-0.0138 0.071 -0.0428", n: "0 1 0", t: "Granola da casa", d: "Aveia, mel e castanhas" },
+      { p: "0 0.078 -0.005", n: "0 1 0", t: "Leite condensado", d: "Opcional, sem custo" },
+      { p: "0 0.035 0.072", n: "0 0 1", t: "Tigela de cerâmica", d: "Esmaltada à mão" }
+    ] },
+  { id: "cheesecake", cat: "sobremesas", catNome: "Sobremesas", nome: "Cheesecake Frutas Vermelhas", preco: 24.0, unidade: "a fatia", selo: "Por fatia",
+    desc: "Creme de cream cheese assado lentamente sobre base crocante de biscoito, coberto com calda de frutas vermelhas, framboesas e mirtilos.",
+    meta: ["Fatia de 1/8", "Torta Ø 18 cm", "Sobremesa"], regua: { v: 18, txt: "Ø da torta" },
+    orbit: "38deg 58deg 0.55m", alvo: "0m 0.04m 0m",
+    pontos: [
+      { p: "0.061 0.046 0.019", n: "-0.38 0 0.92", t: "Creme de cream cheese", d: "Assado em banho-maria" },
+      { p: "-0.03 0.073 -0.06", n: "0 1 0", t: "Calda de frutas vermelhas", d: "Escorrendo pela lateral" },
+      { p: "-0.06 0.08 0.03", n: "0 1 0", t: "Framboesas e mirtilos", d: "Frutas frescas" },
+      { p: "-0.03 0.017 0.091", n: "0 0 1", t: "Base de biscoito", d: "Crocante, com manteiga" }
+    ] },
+  { id: "caipirinha", cat: "bebidas", catNome: "Bebidas", nome: "Caipirinha de Limão", preco: 28.0, selo: "Clássico",
+    desc: "Cachaça artesanal de Minas, limão-taiti macerado, açúcar e gelo picado. Servida no copo baixo com rodela de limão e canudo de papel.",
+    meta: ["300 ml", "Copo Ø 8,5 cm", "Contém álcool"], regua: { v: 8.5, txt: "Ø do copo" },
+    orbit: "20deg 72deg 0.42m", alvo: "0.005m 0.075m 0m",
+    pontos: [
+      { p: "0 0.045 0.041", n: "0 0 1", t: "Cachaça e limão macerado", d: "Dose de 60 ml" },
+      { p: "0 0.1 0", n: "0 1 0", t: "Gelo picado", d: "Até a borda" },
+      { p: "0.043 0.126 0.004", n: "0 0 1", t: "Rodela de limão", d: "Encaixada na borda" },
+      { p: "0 0.005 0.05", n: "0 0 1", t: "Porta-copos de cortiça", d: "Ø 10 cm" }
+    ] },
+  { id: "cappuccino", cat: "bebidas", catNome: "Bebidas", nome: "Cappuccino", preco: 14.0, selo: "Latte art",
+    desc: "Espresso duplo, leite vaporizado e espuma cremosa com latte art e canela. Acompanha biscoito amanteigado com gotas de chocolate.",
+    meta: ["200 ml", "Xícara Ø 9 cm", "Quente"], regua: { v: 9, txt: "Ø da xícara" },
+    orbit: "-18deg 55deg 0.4m", alvo: "0m 0.035m 0m",
+    pontos: [
+      { p: "0 0.066 0", n: "0 1 0", t: "Latte art", d: "Feita à mão pelo barista" },
+      { p: "-0.046 0.05 0", n: "-1 0 0", t: "Xícara de 200 ml", d: "Esmalte verde, por dentro branca" },
+      { p: "0.042 0.021 -0.046", n: "0 1 0", t: "Biscoito amanteigado", d: "Com gotas de chocolate" },
+      { p: "0.01 0.019 0.06", n: "0 1 0", t: "Colher de inox", d: "Para o açúcar" }
+    ] }
+];
+const CATS = [["todos", "Todos"], ["brasa", "Na brasa"], ["pizzas", "Pizzas"], ["bowls", "Bowls"], ["sobremesas", "Sobremesas"], ["bebidas", "Bebidas"]];
+const brl = new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL" });
+const cm = v => (v * 100).toLocaleString("pt-BR", { maximumFractionDigits: 1 }) + " cm";
+const ICON_3D = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 7.5v9L12 21l8-4.5v-9z"/><path d="M4 7.5 12 12l8-4.5M12 12v9"/></svg>';
+const ICON_ADD = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>';
+const ICON_GIRA = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 12a9 4 0 0 0 18 0"/><path d="M17 9.5 21 12l-3 3"/></svg>';
+
+function regua(v) {
+  const n = Math.floor(v);
+  let ticks = "";
+  for (let i = 0; i <= n; i++) {
+    const x = (i / v) * 100, alto = i % 5 === 0;
+    ticks += `<line x1="${x}%" x2="${x}%" y1="${alto ? 0 : 6}" y2="14" stroke="${alto ? "#e4c08a" : "#8d7c6c"}" stroke-width="1"/>`;
+  }
+  ticks += `<line x1="100%" x2="100%" y1="0" y2="14" stroke="#e4c08a" stroke-width="1.5"/>`;
+  return `<svg aria-hidden="true"><line x1="0" x2="100%" y1="14" y2="14" stroke="#8d7c6c" stroke-width="1"/>${ticks}</svg>`;
+}
+
+// ---------- filtros ----------
+const filtros = document.getElementById("filtros");
+filtros.innerHTML = CATS.map(([k, t], i) => `<button type="button" id="f-${k}" data-cat="${k}" aria-pressed="${i === 0}">${t}</button>`).join("");
+filtros.addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return;
+  filtros.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", String(x === b)));
+  document.querySelectorAll(".prato").forEach(c => { c.hidden = !(b.dataset.cat === "todos" || c.dataset.cat === b.dataset.cat); });
+});
+
+// ---------- grade ----------
+const grade = document.getElementById("grade");
+grade.innerHTML = PRATOS.map(p => `
+  <article class="prato${p.largo ? " largo" : ""}" data-cat="${p.cat}">
+    <div class="palco">
+      <span class="selo mono">${p.selo}</span>
+      <span class="gira mono">${ICON_GIRA}3D</span>
+      <model-viewer src="modelos/${p.id}.glb.wasm" alt="${p.nome} em 3D" loading="lazy" camera-controls touch-action="pan-y"
+        auto-rotate auto-rotate-delay="2500" rotation-per-second="12deg" camera-orbit="${p.orbit}" camera-target="${p.alvo}"
+        field-of-view="30deg" environment-image="neutral" exposure="1.08" shadow-intensity="1.15" shadow-softness="0.75"
+        interaction-prompt="none" disable-zoom></model-viewer>
+      <div class="regua"><div class="rot mono"><span>${p.regua.txt}</span><b>${p.regua.v.toLocaleString("pt-BR")} cm</b></div>${regua(p.regua.v)}</div>
+    </div>
+    <div class="info">
+      <span class="cat mono">${p.catNome}</span>
+      <div class="linha-titulo"><h3>${p.nome}</h3><span class="preco">${brl.format(p.preco)}${p.unidade ? `<small>${p.unidade}</small>` : ""}</span></div>
+      <p class="desc">${p.desc}</p>
+      <div class="meta">${p.meta.map(m => `<span>${m}</span>`).join("")}</div>
+      <div class="acoes">
+        <button type="button" class="btn btn-linha" data-abrir="${p.id}">${ICON_3D}Explorar em 3D</button>
+        <button type="button" class="btn btn-brasa" data-add="${p.id}">${ICON_ADD}Adicionar</button>
+      </div>
+    </div>
+  </article>`).join("");
+
+// ---------- pedido ----------
+const pedido = new Map();
+function salvar() { try { localStorage.setItem("casa-brasa-pedido", JSON.stringify([...pedido])); } catch (e) {} }
+try { const s = JSON.parse(localStorage.getItem("casa-brasa-pedido") || "[]"); s.forEach(([k, v]) => { if (PRATOS.some(p => p.id === k) && v > 0) pedido.set(k, v); }); } catch (e) {}
+function aviso(txt) { const a = document.getElementById("aviso"); a.textContent = txt; a.classList.add("on"); clearTimeout(aviso.t); aviso.t = setTimeout(() => a.classList.remove("on"), 2600); }
+function renderPedido() {
+  let itens = 0, total = 0;
+  const lis = [];
+  pedido.forEach((q, id) => {
+    const p = PRATOS.find(x => x.id === id); itens += q; total += q * p.preco;
+    lis.push(`<li><div>${q}× ${p.nome}<small>${brl.format(p.preco)} ${p.unidade || "cada"}</small></div><div style="display:flex;gap:10px;align-items:center"><span class="valor">${brl.format(q * p.preco)}</span><button type="button" class="chip-btn" data-remover="${id}" aria-label="Remover um ${p.nome}">−</button></div></li>`);
+  });
+  document.getElementById("itens").innerHTML = lis.join("");
+  document.getElementById("vazio").hidden = itens > 0;
+  document.getElementById("total").textContent = brl.format(total);
+  document.getElementById("qtd-topo").textContent = itens;
+  document.getElementById("barra-resumo").textContent = `${itens} ${itens === 1 ? "item" : "itens"} · ${brl.format(total)}`;
+  document.getElementById("barra-pedido").classList.toggle("visivel", itens > 0 && !document.getElementById("ficha").classList.contains("aberta"));
+  document.getElementById("enviar").disabled = itens === 0;
+  salvar();
+}
+function adicionar(id, q = 1) { pedido.set(id, (pedido.get(id) || 0) + q); renderPedido(); const p = PRATOS.find(x => x.id === id); aviso(`${q}× ${p.nome} no pedido`); }
+document.getElementById("itens").addEventListener("click", e => {
+  const b = e.target.closest("[data-remover]"); if (!b) return;
+  const id = b.dataset.remover, q = (pedido.get(id) || 0) - 1;
+  if (q > 0) pedido.set(id, q); else pedido.delete(id);
+  renderPedido();
+});
+const gaveta = document.getElementById("gaveta");
+function abrirGaveta() { gaveta.classList.add("aberta"); gaveta.setAttribute("aria-hidden", "false"); document.getElementById("fechar-gaveta").focus(); }
+function fecharGaveta() { gaveta.classList.remove("aberta"); gaveta.setAttribute("aria-hidden", "true"); }
+document.getElementById("abrir-sacola").onclick = abrirGaveta;
+document.getElementById("abrir-sacola-2").onclick = abrirGaveta;
+document.getElementById("fechar-gaveta").onclick = fecharGaveta;
+gaveta.addEventListener("click", e => { if (e.target === gaveta) fecharGaveta(); });
+document.getElementById("enviar").onclick = () => { fecharGaveta(); aviso("Demonstração: nenhum pedido foi enviado."); };
+
+document.addEventListener("click", e => {
+  const a = e.target.closest("[data-add]"); if (a) adicionar(a.dataset.add);
+  const o = e.target.closest("[data-abrir]"); if (o) abrirFicha(o.dataset.abrir);
+});
+
+// ---------- ficha ----------
+const ficha = document.getElementById("ficha");
+const mvF = document.getElementById("mv-ficha");
+const palcoF = document.getElementById("palco-ficha");
+let atual = null, qtd = 1, ultimoFoco = null;
+
+function limparPinos() { mvF.querySelectorAll(".pino, .medida").forEach(el => el.remove()); }
+function montarPinos(p) {
+  limparPinos();
+  p.pontos.forEach((pt, i) => {
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "pino"; b.slot = `hotspot-ing-${i}`;
+    b.dataset.position = pt.p; b.dataset.normal = pt.n;
+    b.innerHTML = `<span class="ponto">${i + 1}</span><span class="rotulo">${pt.t}</span>`;
+    b.setAttribute("aria-label", pt.t);
+    b.addEventListener("click", () => focar(i));
+    mvF.appendChild(b);
+  });
+  ["w", "h", "d"].forEach(k => { const m = document.createElement("div"); m.className = "medida"; m.slot = `hotspot-dim-${k}`; m.dataset.position = "0 0 0"; mvF.appendChild(m); });
+}
+function focar(i) {
+  const p = atual, pt = p.pontos[i];
+  const [x, y, z] = pt.p.split(" ").map(Number);
+  mvF.cameraTarget = `${x}m ${y}m ${z}m`;
+  const [nx, , nz] = pt.n.split(" ").map(Number);
+  const theta = (Math.abs(nx) + Math.abs(nz) > 0.2) ? Math.atan2(nx, nz) * 180 / Math.PI : parseFloat(p.orbit);
+  const raio = parseFloat(p.orbit.split(" ")[2]) * 0.55;
+  mvF.cameraOrbit = `${theta}deg 60deg ${raio}m`;
+  mvF.autoRotate = false;
+  document.querySelectorAll("#ficha-ingr button").forEach((b, j) => b.setAttribute("aria-pressed", String(j === i)));
+  mvF.querySelectorAll(".pino").forEach((b, j) => b.classList.toggle("ativo", j === i));
+}
+function orbitaFicha(p) { const [t, f, r] = p.orbit.split(" "); return `${t} ${f} ${parseFloat(r) * 1.3}m`; }
+function centralizar() {
+  mvF.cameraTarget = atual.alvo; mvF.cameraOrbit = orbitaFicha(atual);
+  document.querySelectorAll("#ficha-ingr button").forEach(b => b.setAttribute("aria-pressed", "false"));
+  mvF.querySelectorAll(".pino").forEach(b => b.classList.remove("ativo"));
+}
+mvF.addEventListener("load", () => {
+  const c = mvF.getBoundingBoxCenter(), d = mvF.getDimensions();
+  const minY = c.y - d.y / 2, maxX = c.x + d.x / 2, maxZ = c.z + d.z / 2, minX = c.x - d.x / 2;
+  mvF.updateHotspot({ name: "hotspot-dim-w", position: `${c.x} ${minY} ${maxZ}` });
+  mvF.updateHotspot({ name: "hotspot-dim-h", position: `${maxX} ${c.y} ${maxZ}` });
+  mvF.updateHotspot({ name: "hotspot-dim-d", position: `${minX} ${minY} ${c.z}` });
+  const set = (k, t) => { const el = mvF.querySelector(`[slot="hotspot-dim-${k}"]`); if (el) el.textContent = t; };
+  set("w", "↔ " + cm(d.x)); set("h", "↕ " + cm(d.y)); set("d", "⤢ " + cm(d.z));
+  const b = document.querySelectorAll("#ficha-dims b");
+  b[0].textContent = cm(d.x); b[1].textContent = cm(d.z); b[2].textContent = cm(d.y);
+});
+
+function abrirFicha(id) {
+  const p = PRATOS.find(x => x.id === id); if (!p) return;
+  atual = p; qtd = 1; ultimoFoco = document.activeElement;
+  document.getElementById("ficha-cat").textContent = p.catNome;
+  document.getElementById("ficha-nome").textContent = p.nome;
+  document.getElementById("ficha-preco").innerHTML = brl.format(p.preco) + (p.unidade ? `<small>${p.unidade}</small>` : "");
+  document.getElementById("ficha-desc").textContent = p.desc;
+  document.getElementById("qtd-ficha").textContent = qtd;
+  document.getElementById("nota-ar").hidden = true;
+  document.querySelectorAll("#ficha-dims b").forEach(b => b.textContent = "–");
+  document.getElementById("ficha-ingr").innerHTML = p.pontos.map((pt, i) =>
+    `<li><button type="button" aria-pressed="false" data-i="${i}"><span class="n">${i + 1}</span><span>${pt.t}<small>${pt.d}</small></span></button></li>`).join("");
+  montarPinos(p);
+  mvF.alt = `${p.nome} em 3D`;
+  mvF.src = `modelos/${p.id}.glb.wasm`;
+  mvF.cameraTarget = p.alvo; mvF.cameraOrbit = orbitaFicha(p); mvF.jumpCameraToGoal && mvF.jumpCameraToGoal();
+  mvF.autoRotate = true; mvF.autoRotateDelay = 2500; mvF.rotationPerSecond = "10deg";
+  atualizarAdd();
+  ficha.classList.add("aberta"); ficha.setAttribute("aria-hidden", "false");
+  document.body.style.overflow = "hidden";
+  document.getElementById("barra-pedido").classList.remove("visivel");
+  document.getElementById("fechar-ficha").focus();
+}
+function fecharFicha() {
+  ficha.classList.remove("aberta"); ficha.setAttribute("aria-hidden", "true");
+  document.body.style.overflow = "";
+  renderPedido();
+  if (ultimoFoco && ultimoFoco.focus) ultimoFoco.focus();
+}
+function atualizarAdd() { document.getElementById("adicionar").textContent = `Adicionar · ${brl.format(atual.preco * qtd)}`; document.getElementById("qtd-ficha").textContent = qtd; }
+document.getElementById("ficha-ingr").addEventListener("click", e => { const b = e.target.closest("button[data-i]"); if (b) focar(+b.dataset.i); });
+document.getElementById("fechar-ficha").onclick = fecharFicha;
+document.getElementById("menos").onclick = () => { qtd = Math.max(1, qtd - 1); atualizarAdd(); };
+document.getElementById("mais").onclick = () => { qtd = Math.min(20, qtd + 1); atualizarAdd(); };
+document.getElementById("adicionar").onclick = () => { adicionar(atual.id, qtd); fecharFicha(); };
+document.getElementById("btn-reset").onclick = centralizar;
+const btnMed = document.getElementById("btn-medidas");
+btnMed.onclick = () => { const on = btnMed.getAttribute("aria-pressed") !== "true"; btnMed.setAttribute("aria-pressed", String(on)); palcoF.classList.toggle("com-medidas", on); if (on) { mvF.autoRotate = false; } };
+const btnRot = document.getElementById("btn-rotulos");
+mvF.classList.add("mostrar-rotulos");
+btnRot.onclick = () => { const on = btnRot.getAttribute("aria-pressed") !== "true"; btnRot.setAttribute("aria-pressed", String(on)); mvF.classList.toggle("mostrar-rotulos", on); mvF.querySelectorAll(".pino").forEach(b => b.hidden = !on); };
+document.getElementById("btn-ar").onclick = () => { if (mvF.canActivateAR) mvF.activateAR(); else document.getElementById("nota-ar").hidden = false; };
+document.addEventListener("keydown", e => { if (e.key === "Escape") { if (gaveta.classList.contains("aberta")) fecharGaveta(); else if (ficha.classList.contains("aberta")) fecharFicha(); } });
+
+// ---------- vitrine: pinos fixos + faíscas ----------
+const mvH = document.getElementById("mv-hero");
+[0, 1, 4].forEach((i, k) => {
+  const pt = PRATOS[0].pontos[i]; const b = document.createElement("button");
+  b.type = "button"; b.className = "pino"; b.slot = `hotspot-h-${k}`; b.dataset.position = pt.p; b.dataset.normal = pt.n;
+  b.innerHTML = `<span class="ponto">${k + 1}</span><span class="rotulo">${pt.t}</span>`; b.tabIndex = -1;
+  b.addEventListener("click", () => abrirFicha("hamburguer"));
+  mvH.appendChild(b);
+});
+
+(function faiscas() {
+  const cv = document.getElementById("faiscas"); const ctx = cv.getContext("2d");
+  const reduz = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let W = 0, H = 0, dpr = Math.min(2, window.devicePixelRatio || 1), vis = true, ps = [];
+  function tam() { const r = cv.getBoundingClientRect(); W = r.width; H = r.height; cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); }
+  function nova(inicio) { return { x: W * (0.3 + Math.random() * 0.4), y: inicio ? H * (0.4 + Math.random() * 0.6) : H + 6, vx: (Math.random() - 0.5) * 0.25, vy: -(0.25 + Math.random() * 0.6), r: 0.6 + Math.random() * 1.6, vida: 0, max: 220 + Math.random() * 260, f: Math.random() * 6 }; }
+  function quadro() {
+    ctx.clearRect(0, 0, W, H);
+    ctx.globalCompositeOperation = "lighter";
+    for (const p of ps) {
+      p.vida++; p.x += p.vx + Math.sin((p.vida + p.f * 40) / 30) * 0.18; p.y += p.vy;
+      const a = Math.max(0, 1 - p.vida / p.max) * 0.85;
+      const g = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r * 4);
+      g.addColorStop(0, `rgba(255,190,120,${a})`); g.addColorStop(0.4, `rgba(255,110,40,${a * 0.5})`); g.addColorStop(1, "rgba(255,80,20,0)");
+      ctx.fillStyle = g; ctx.beginPath(); ctx.arc(p.x, p.y, p.r * 4, 0, Math.PI * 2); ctx.fill();
+      if (p.vida > p.max || p.y < -10) Object.assign(p, nova(false));
+    }
+    ctx.globalCompositeOperation = "source-over";
+    if (vis && !reduz) requestAnimationFrame(quadro);
+  }
+  tam(); ps = Array.from({ length: 34 }, () => nova(true));
+  window.addEventListener("resize", tam);
+  if (reduz) { quadro(); return; }
+  new IntersectionObserver(es => { const v = es[0].isIntersecting; if (v && !vis) { vis = true; requestAnimationFrame(quadro); } vis = v; }).observe(cv);
+  requestAnimationFrame(quadro);
+})();
+
+renderPedido();
+</script>

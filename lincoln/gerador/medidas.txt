@@ -1,0 +1,48 @@
+﻿abraham-lincoln|Abraham Lincoln: 25.999999 x 19.493777 cm, altura 11.82 cm, 12880 triangulos, 12 texturas, min -0.13,0,-0.097469 max 0.13,0.1182,0.097469
+abraham-lincoln-duplo|Abraham Lincoln Duplo: 25.999999 x 19.493777 cm, altura 13.82 cm, 16656 triangulos, 12 texturas, min -0.13,0,-0.097469 max 0.13,0.1382,0.097469
+lincoln-classico|Lincoln Classico: 25.999999 x 19.493777 cm, altura 10.17 cm, 4936 triangulos, 8 texturas, min -0.13,0,-0.097469 max 0.13,0.1017,0.097469
+franklin-roosevelt|Franklin Roosevelt: 25.999999 x 19.493777 cm, altura 11.17 cm, 13968 triangulos, 8 texturas, min -0.13,0,-0.097469 max 0.13,0.1117,0.097469
+essencial|Pao, carne e queijo: 25.999999 x 19.493777 cm, altura 9.77 cm, 6312 triangulos, 6 texturas, min -0.13,0,-0.097469 max 0.13,0.0977,0.097469
+james-garfield|James Garfield: 25.999999 x 19.493777 cm, altura 12.112 cm, 11984 triangulos, 10 texturas, min -0.13,0,-0.097469 max 0.13,0.12112,0.097469
+thomas-jefferson|Thomas Jefferson: 25.999999 x 19.493777 cm, altura 11.962 cm, 5224 triangulos, 8 texturas, min -0.13,0,-0.097469 max 0.13,0.11962,0.097469
+richard-nixon|Richard Nixon: 25.999999 x 19.493777 cm, altura 11.52 cm, 13360 triangulos, 10 texturas, min -0.13,0,-0.097469 max 0.13,0.1152,0.097469
+lincoln-gold|Lincoln Gold: 25.999999 x 19.493777 cm, altura 11.92 cm, 14896 triangulos, 14 texturas, min -0.13,0,-0.097469 max 0.13,0.1192,0.097469
+john-adams|John Adams: 25.999999 x 19.493777 cm, altura 10.62 cm, 9640 triangulos, 10 texturas, min -0.13,0,-0.097469 max 0.13,0.1062,0.097469
+john-kennedy|John Kennedy: 25.999999 x 19.493777 cm, altura 10.87 cm, 10088 triangulos, 8 texturas, min -0.13,0,-0.097469 max 0.13,0.1087,0.097469
+barack-obama|Barack Obama: 25.999999 x 19.493777 cm, altura 11.07 cm, 8528 triangulos, 10 texturas, min -0.13,0,-0.097469 max 0.13,0.1107,0.097469
+chicken-bacon|Chicken Bacon: 25.999999 x 19.493777 cm, altura 11.262 cm, 18120 triangulos, 8 texturas, min -0.13,0,-0.097469 max 0.13,0.11262,0.097469
+joe-biden|Joe Biden: 25.999999 x 19.493777 cm, altura 11.07 cm, 9736 triangulos, 8 texturas, min -0.13,0,-0.097469 max 0.13,0.1107,0.097469
+lincoln-bbq|Lincoln BBQ: 25.999999 x 19.493777 cm, altura 11.52 cm, 11976 triangulos, 12 texturas, min -0.13,0,-0.097469 max 0.13,0.1152,0.097469
+donald-trump|Donald Trump: 25.999999 x 19.493777 cm, altura 11.37 cm, 12328 triangulos, 8 texturas, min -0.13,0,-0.097469 max 0.13,0.1137,0.097469
+george-washington|George Washington: 25.999999 x 19.493777 cm, altura 10.07 cm, 14232 triangulos, 6 texturas, min -0.13,0,-0.097469 max 0.13,0.1007,0.097469
+bill-clinton|Bill Clinton: 25.999999 x 19.493777 cm, altura 11.32 cm, 12400 triangulos, 10 texturas, min -0.13,0,-0.097469 max 0.13,0.1132,0.097469
+lincoln-american|Lincoln American: 25.999999 x 19.493777 cm, altura 10.82 cm, 9640 triangulos, 10 texturas, min -0.13,0,-0.097469 max 0.13,0.1082,0.097469
+smash-single|Smash single: 25.999999 x 19.493777 cm, altura 8.66 cm, 7336 triangulos, 6 texturas, min -0.13,0,-0.097469 max 0.13,0.0866,0.097469
+smash-salada-single|Smash Salada single: 25.999999 x 19.493777 cm, altura 10.01 cm, 21032 triangulos, 10 texturas, min -0.13,0,-0.097469 max 0.13,0.1001,0.097469
+smash-american-single|Smash American single: 25.999999 x 19.493777 cm, altura 9.76 cm, 9800 triangulos, 8 texturas, min -0.13,0,-0.097469 max 0.13,0.0976,0.097469
+smash-double|Smash double: 25.999999 x 19.493777 cm, altura 9.76 cm, 11176 triangulos, 6 texturas, min -0.13,0,-0.097469 max 0.13,0.0976,0.097469
+smash-salada-double|Smash Salada double: 25.999999 x 19.493777 cm, altura 11.11 cm, 24872 triangulos, 10 texturas, min -0.13,0,-0.097469 max 0.13,0.1111,0.097469
+smash-american-double|Smash American double: 25.999999 x 19.493777 cm, altura 10.86 cm, 13640 triangulos, 8 texturas, min -0.13,0,-0.097469 max 0.13,0.1086,0.097469
+smash-triplo|Smash triplo: 25.999999 x 19.493777 cm, altura 10.86 cm, 15016 triangulos, 6 texturas, min -0.13,0,-0.097469 max 0.13,0.1086,0.097469
+smash-salada-triplo|Smash Salada triplo: 25.999999 x 19.493777 cm, altura 12.21 cm, 28712 triangulos, 10 texturas, min -0.13,0,-0.097469 max 0.13,0.1221,0.097469
+smash-american-triplo|Smash American triplo: 25.999999 x 19.493777 cm, altura 11.96 cm, 17480 triangulos, 8 texturas, min -0.13,0,-0.097469 max 0.13,0.1196,0.097469
+combo-kids|Combo Lincoln Kids: 26.746888 x 19.493777 cm, altura 8.955 cm, 8552 triangulos, 8 texturas, min -0.137469,0,-0.097469 max 0.13,0.08955,0.097469
+salada-caesar|Salada com molho Caesar: 23.999999 x 23.999999 cm, altura 9.442739 cm, 55252 triangulos, 6 texturas, min -0.12,-0.015248,-0.12 max 0.12,0.079179,0.12
+panceta-500|Panceta suina 500 g: 27.10968 x 22.550841 cm, altura 8.942389 cm, 5816 triangulos, 6 texturas, min -0.114097,-0.00151,-0.110008 max 0.157,0.087914,0.1155
+tilapia-fritas-1kg|Iscas de tilapia com fritas 1 kg: 34.328584 x 29.316093 cm, altura 9.614271 cm, 37536 triangulos, 8 texturas, min -0.148326,-0.000053,-0.143011 max 0.19496,0.096089,0.15015
+tilapia-500|Iscas de tilapia 500 g: 27.905679 x 22.550841 cm, altura 8.212782 cm, 17872 triangulos, 8 texturas, min -0.114097,0,-0.110008 max 0.16496,0.082128,0.1155
+frango-passarinho-1kg|Frango a passarinho 1 kg: 33.532585 x 29.316093 cm, altura 11.348086 cm, 22928 triangulos, 6 texturas, min -0.148326,-0.00151,-0.143011 max 0.187,0.111971,0.15015
+fritas-cheddar-bacon-1kg|Fritas com cheddar e bacon 1 kg: 29.665169 x 29.316093 cm, altura 10.234638 cm, 14152 triangulos, 4 texturas, min -0.148326,0,-0.143011 max 0.148326,0.102346,0.15015
+fritas-cheddar-bacon-500|Fritas com cheddar e bacon 500 g: 22.81936 x 22.550841 cm, altura 8.68107 cm, 9848 triangulos, 4 texturas, min -0.114097,0,-0.110008 max 0.114097,0.086811,0.1155
+aneis-cebola-450|Aneis de cebola 450 g: 27.905679 x 22.550841 cm, altura 8.750194 cm, 49920 triangulos, 4 texturas, min -0.114097,0,-0.110008 max 0.16496,0.087502,0.1155
+fritas-bacon-1kg|Fritas com bacon 1 kg: 34.328584 x 29.316093 cm, altura 10.22088 cm, 14152 triangulos, 4 texturas, min -0.148326,0,-0.143011 max 0.19496,0.102209,0.15015
+fritas-bacon-500|Fritas com bacon 500 g: 27.905679 x 22.550841 cm, altura 8.664332 cm, 10232 triangulos, 4 texturas, min -0.114097,0,-0.110008 max 0.16496,0.086643,0.1155
+fritas-1kg|Fritas palito 1 kg: 34.328584 x 29.316093 cm, altura 9.810346 cm, 12352 triangulos, 4 texturas, min -0.148326,0,-0.143011 max 0.19496,0.098103,0.15015
+fritas-500|Fritas palito 500 g: 27.905679 x 22.550841 cm, altura 9.064757 cm, 9152 triangulos, 4 texturas, min -0.114097,0,-0.110008 max 0.16496,0.090648,0.1155
+rusticas-500|Fritas rusticas 500 g: 27.905679 x 22.550841 cm, altura 9.77237 cm, 22812 triangulos, 4 texturas, min -0.114097,-0.004763,-0.110008 max 0.16496,0.092961,0.1155
+rusticas-1kg|Fritas rusticas 1 kg: 34.328584 x 29.316093 cm, altura 10.996362 cm, 35772 triangulos, 4 texturas, min -0.148326,-0.003266,-0.143011 max 0.19496,0.106698,0.15015
+rusticas-bacon-1kg|Fritas rusticas com bacon 1 kg: 34.328584 x 29.316093 cm, altura 9.999649 cm, 37572 triangulos, 4 texturas, min -0.148326,-0.001022,-0.143011 max 0.19496,0.098975,0.15015
+rusticas-bacon-500|Fritas rusticas com bacon 500 g: 27.905679 x 22.550841 cm, altura 9.0955 cm, 23892 triangulos, 4 texturas, min -0.114097,-0.00338,-0.110008 max 0.16496,0.087575,0.1155
+batata-smile-250|Batata smile 250 g: 19.396456 x 19.168214 cm, altura 6.7 cm, 10048 triangulos, 4 texturas, min -0.096982,0,-0.093507 max 0.096982,0.067,0.098175
+batata-palito-infantil-250|Batata palito infantil 250 g: 19.396456 x 19.168214 cm, altura 6.832082 cm, 5888 triangulos, 4 texturas, min -0.096982,-0.000755,-0.093507 max 0.096982,0.067566,0.098175
+

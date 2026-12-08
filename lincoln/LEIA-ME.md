@@ -1,0 +1,46 @@
+# Cardápio 3D — Lincoln Bar e Cozinha (Filial Vieira)
+
+Cardápio digital com realidade aumentada: cada lanche e porção em 3D, no tamanho real.
+Feito na mesma linha do projeto RAIZ (`..\raiz-original`).
+
+## Pastas
+
+- `site\` — o site pronto para publicar
+  - `index.html` — a página do cardápio
+  - `dados.js` — **todos os pratos, preços e descrições** (para mudar preço, edite aqui)
+  - `modelos\` — os 47 pratos em 3D (`.glb`)
+  - `capas\` — as fotos de capa de cada prato
+  - `medidas.json` — diâmetro e altura reais de cada prato
+  - `capas.html`, `grade.html`, `revisao.html` — páginas de apoio, não precisam ir para o site
+- `gerador\` — o código que monta os pratos em 3D
+- `servidor.mjs` — servidor local para testar
+
+## Testar no computador
+
+1. Abra o PowerShell.
+2. Rode: `node C:\Users\Camila\projetos\cardapio-ar\lincoln\servidor.mjs`
+3. Abra no navegador: http://localhost:8766
+
+## Refazer os pratos 3D (depois de mudar o gerador)
+
+1. `powershell -File C:\Users\Camila\projetos\cardapio-ar\lincoln\gerador\gerar.ps1`
+2. `node C:\Users\Camila\projetos\cardapio-ar\lincoln\gerador\medidas.mjs`
+3. Com o servidor ligado, abra http://localhost:8766/capas.html e espere aparecer "pronto 47".
+
+## Pratos feitos a partir de fotos (Polycam)
+
+1. No Polycam (poly.cam): Create → "Object from photos or video", até 150 fotos (plano grátis).
+2. Baixar em **GLTF** (é grátis; vem um `.glb`).
+3. `node fotos-3d\limpar.mjs <baixado.glb> site\modelos\<id>.glb 11.5`
+   - tira a mesa, centraliza, põe no chão e acerta a escala pelo diâmetro do pão (11,5 cm; mude o número se o pão for de outro tamanho);
+   - fecha o fundo e a lateral de baixo da tábua com a cor da madeira (`tampa.mjs`; precisa de `npm install` uma vez em `fotos-3d\`);
+   - grava com as cores exatas da foto (luz da própria foto), que fica mais real.
+4. Em `site\medidas.json`, crie a entrada do prato com `"foto": true` (copie a de `lanche-foto`).
+5. `node fotos-3d\centro.mjs <id>` — marca onde está o lanche, para a capa sair enquadrada igual às outras.
+6. Com o servidor ligado, abra http://localhost:8766/capas.html?m=<id> e espere "pronto 1".
+7. Em `site\dados.js`, troque o `modelo:` do item para `<id>`.
+
+## Para a realidade aumentada funcionar no celular
+
+O site precisa estar num endereço público com HTTPS (Vercel, Netlify ou outro).
+Basta publicar a pasta `site\`. No localhost a câmera do celular não abre o prato.

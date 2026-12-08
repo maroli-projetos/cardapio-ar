@@ -1,0 +1,10 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Revisão 3D</title>
+<script type="module" src="https://cdn.jsdelivr.net/npm/@google/model-viewer@3.5.0/dist/model-viewer.min.js"></script>
+<style>body{margin:0;background:#e9e4dc;font:14px system-ui}model-viewer{width:100vw;height:100vh}#n{position:fixed;top:8px;left:8px;background:#fff;padding:4px 8px;border-radius:6px}</style>
+</head><body><div id="n"></div>
+<model-viewer id="mv" camera-controls environment-image="neutral" shadow-intensity="1" exposure="1.05" camera-orbit="30deg 70deg auto"></model-viewer>
+<script>const id=new URLSearchParams(location.search).get('m')||'abraham-lincoln';document.getElementById('mv').src='modelos/'+id+'.glb';document.getElementById('n').textContent=id;
+const o=new URLSearchParams(location.search).get('o');if(o)document.getElementById('mv').setAttribute('camera-orbit',o);</script>
+</body></html>

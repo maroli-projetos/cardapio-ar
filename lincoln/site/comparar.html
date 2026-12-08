@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Comparar — Polycam × KIRI Engine</title>
+<script type="module" src="https://cdn.jsdelivr.net/npm/@google/model-viewer@3.5.0/dist/model-viewer.min.js"></script>
+<style>
+  body { margin:0; font:15px system-ui; background:#2f2f2f; color:#fff; }
+  p { margin:14px 16px 0; color:#c9c9c9; }
+  .lado { display:grid; grid-template-columns:1fr 1fr; gap:12px; padding:12px; }
+  figure { margin:0; background:radial-gradient(120% 90% at 50% 35%, #454545 0%, #2c2c2c 58%, #232323 100%); border-radius:18px; overflow:hidden; }
+  figcaption { padding:12px 16px; font-weight:700; }
+  model-viewer { width:100%; height:70vh; }
+  @media (max-width:700px){ .lado { grid-template-columns:1fr; } model-viewer { height:44vh; } }
+</style></head><body>
+<p>Gire um dos dois: o outro acompanha, para comparar do mesmo ângulo.</p>
+<div class="lado">
+  <figure><figcaption>Polycam</figcaption>
+    <model-viewer id="a" src="modelos/lanche-foto.glb" camera-controls tone-mapping="neutral" shadow-intensity="1.2" shadow-softness="0.8"
+      camera-orbit="25deg 62deg 0.75m" max-camera-orbit="auto 86deg auto" camera-target="0m 0.05m 0m"></model-viewer></figure>
+  <figure><figcaption>KIRI Engine</figcaption>
+    <model-viewer id="b" src="modelos/lanche-kiri.glb" camera-controls tone-mapping="neutral" shadow-intensity="1.2" shadow-softness="0.8"
+      camera-orbit="25deg 62deg 0.75m" max-camera-orbit="auto 86deg auto" camera-target="0m 0.05m 0m"></model-viewer></figure>
+</div>
+<script>
+  // os dois giram juntos
+  const a = document.getElementById('a'), b = document.getElementById('b');
+  let travado = false;
+  const seguir = (de, para) => de.addEventListener('camera-change', (e) => {
+    if (travado || e.detail.source !== 'user-interaction') return;
+    travado = true; const o = de.getCameraOrbit();
+    para.cameraOrbit = `${o.theta}rad ${o.phi}rad ${o.radius}m`; para.jumpCameraToGoal(); travado = false;
+  });
+  seguir(a, b); seguir(b, a);
+  // ?a=modelo&b=modelo&na=nome&nb=nome para comparar outros pares
+  const q = new URLSearchParams(location.search);
+  if (q.get('a')) a.src = 'modelos/' + q.get('a') + '.glb';
+  if (q.get('b')) b.src = 'modelos/' + q.get('b') + '.glb';
+  const caps = document.querySelectorAll('figcaption');
+  if (q.get('na')) caps[0].textContent = q.get('na');
+  if (q.get('nb')) caps[1].textContent = q.get('nb');
+</script>
+</body></html>

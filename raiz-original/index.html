@@ -1,0 +1,216 @@
+<title>Cardápio Casa Brasa</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap">
+<script type="module" src="https://cdn.jsdelivr.net/npm/@google/model-viewer@3.5.0/dist/model-viewer.min.js"></script>
+<style>
+/* Layout: cardápio de celular primeiro — cabeçalho curto, abas de categoria, grade de pratos com palco 3D em cada card */
+:root {
+  --bg: #f3f5ef;
+  --surface: #ffffff;
+  --stage: #e6ebe1;
+  --fg: #1c231e;
+  --muted: #5d6a60;
+  --line: #d5ddd2;
+  --accent: #2f6b3f;
+  --accent-fg: #ffffff;
+  --gold: #b9811a;
+  --font-display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --font-body: "Inter", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #111512; --surface: #191f1b; --stage: #222a24; --fg: #e8ede6; --muted: #9aa89d;
+    --line: #2d3730; --accent: #7cc08c; --accent-fg: #0f1a12; --gold: #e3b04f; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #111512; --surface: #191f1b; --stage: #222a24; --fg: #e8ede6; --muted: #9aa89d;
+  --line: #2d3730; --accent: #7cc08c; --accent-fg: #0f1a12; --gold: #e3b04f; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  background: var(--bg); color: var(--fg); font-family: var(--font-body); font-size: 15px; line-height: 1.5;
+}
+.wrap {
+  max-width: 1120px; margin: 0 auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 28px 56px;
+}
+header.top { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 12px 24px; }
+.brand { display: grid; gap: 2px; }
+.eyebrow { font-family: var(--font-mono); font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--gold); }
+h1 { font-family: var(--font-display); font-weight: 700; font-size: clamp(30px, 6vw, 46px); line-height: 1.05; margin: 0; text-wrap: balance; }
+.lede { color: var(--muted); margin: 6px 0 0; max-width: 58ch; }
+.demo-tag { font-size: 12px; color: var(--muted); border: 1px dashed var(--line); padding: 4px 10px; border-radius: 999px; white-space: nowrap; }
+
+.tabs { display: flex; gap: 8px; margin: 24px 0 20px; overflow-x: auto; padding-bottom: 4px; scrollbar-width: none; }
+.tabs button {
+  font: 500 14px var(--font-body); color: var(--fg); background: transparent; border: 1px solid var(--line);
+  padding: 8px 16px; border-radius: 999px; cursor: pointer; white-space: nowrap;
+}
+.tabs button[aria-pressed="true"] { background: var(--fg); color: var(--bg); border-color: var(--fg); }
+.tabs button:focus-visible, .btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 20px; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; overflow: hidden; display: flex; flex-direction: column; min-width: 0; }
+.stage { position: relative; background: radial-gradient(circle at 50% 70%, var(--surface), var(--stage) 70%); aspect-ratio: 1 / 1; max-width: 100%; }
+model-viewer { width: 100%; height: 100%; --poster-color: transparent; background: transparent; }
+.size-chip {
+  position: absolute; left: 12px; top: 12px; z-index: 2; font-family: var(--font-mono); font-size: 11px; letter-spacing: .04em;
+  background: var(--surface); color: var(--fg); border: 1px solid var(--line); padding: 4px 9px; border-radius: 999px;
+}
+.measure-toggle {
+  position: absolute; right: 12px; top: 12px; z-index: 2; font: 500 12px var(--font-body); color: var(--fg); background: var(--surface);
+  border: 1px solid var(--line); padding: 4px 10px; border-radius: 999px; cursor: pointer;
+}
+.measure-toggle[aria-pressed="true"] { background: var(--gold); color: #1c1305; border-color: var(--gold); }
+.hotspot {
+  display: none; font-family: var(--font-mono); font-size: 11px; color: #1c1305; background: var(--gold);
+  padding: 2px 7px; border-radius: 6px; border: none; white-space: nowrap; pointer-events: none;
+  transform: translateY(-50%);
+}
+.show-measures .hotspot { display: block; }
+.body { padding: 16px 18px 18px; display: grid; gap: 8px; flex: 1; align-content: start; }
+.row { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+h3 { font-family: var(--font-display); font-weight: 700; font-size: 21px; line-height: 1.15; margin: 0; text-wrap: balance; }
+.price { font-family: var(--font-display); font-weight: 500; font-size: 19px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.desc { margin: 0; color: var(--muted); font-size: 14px; }
+.actions { display: flex; gap: 8px; margin-top: 8px; flex-wrap: wrap; }
+.btn {
+  font: 600 14px var(--font-body); border-radius: 12px; padding: 11px 14px; cursor: pointer; border: 1px solid transparent;
+  display: inline-flex; align-items: center; gap: 8px; justify-content: center; flex: 1;
+}
+.btn-ar { background: var(--accent); color: var(--accent-fg); }
+.btn-ar svg { width: 18px; height: 18px; }
+.ar-note { font-size: 12px; color: var(--muted); margin: 0; }
+
+.how { margin-top: 40px; border-top: 1px solid var(--line); padding-top: 28px; display: grid; gap: 18px; }
+.how h2 { font-family: var(--font-display); font-size: 24px; margin: 0; }
+.steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
+.step { display: grid; gap: 4px; min-width: 0; }
+.step b { font-family: var(--font-mono); font-size: 12px; color: var(--gold); letter-spacing: .08em; }
+.step p { margin: 0; color: var(--muted); font-size: 14px; }
+@media (prefers-reduced-motion: reduce) { model-viewer { --progress-bar-height: 0; } }
+</style>
+
+<div class="wrap">
+  <header class="top">
+    <div class="brand">
+      <span class="eyebrow">Cardápio em realidade aumentada</span>
+      <h1>Casa Brasa</h1>
+      <p class="lede">Gire cada prato com o dedo. No celular, toque em <strong>Ver na minha mesa</strong> para colocar o prato na sua frente, no tamanho em que ele chega.</p>
+    </div>
+    <span class="demo-tag">Restaurante e pratos de exemplo</span>
+  </header>
+
+  <nav class="tabs" aria-label="Categorias">
+    <button type="button" id="tab-todos" data-cat="todos" aria-pressed="true">Todos</button>
+    <button type="button" id="tab-lanches" data-cat="lanches" aria-pressed="false">Lanches</button>
+    <button type="button" id="tab-pizzas" data-cat="pizzas" aria-pressed="false">Pizzas</button>
+    <button type="button" id="tab-bowls" data-cat="bowls" aria-pressed="false">Bowls</button>
+    <button type="button" id="tab-sobremesas" data-cat="sobremesas" aria-pressed="false">Sobremesas</button>
+    <button type="button" id="tab-bebidas" data-cat="bebidas" aria-pressed="false">Bebidas</button>
+  </nav>
+
+  <main class="grid" id="grid"></main>
+
+  <section class="how">
+    <h2>Como o cliente usa</h2>
+    <div class="steps">
+      <div class="step"><b>NA MESA</b><p>Escaneia o QR Code com a câmera do celular. O cardápio abre no navegador, sem instalar aplicativo.</p></div>
+      <div class="step"><b>NO CARDÁPIO</b><p>Gira o prato em 3D e toca em “Medidas” para ver o diâmetro e a altura reais.</p></div>
+      <div class="step"><b>EM AR</b><p>Toca em “Ver na minha mesa”, aponta para a mesa e o prato aparece em escala 1:1. O tamanho fica travado para ser fiel.</p></div>
+    </div>
+  </section>
+</div>
+
+<script>
+const PRATOS = [
+  { id: "hamburguer", cat: "lanches", nome: "Hambúrguer Brasa", preco: 42.9,
+    desc: "Blend de 180 g na brasa, cheddar derretido, tomate, alface e pão brioche com gergelim. Servido na tábua.",
+    medida: "Ø 11 cm · tábua 20 cm", orbit: "35deg 68deg auto" },
+  { id: "pizza", cat: "pizzas", nome: "Pizza Margherita", preco: 64.0,
+    desc: "Massa de fermentação natural, molho de tomate pelado, mussarela fresca, tomate e manjericão.",
+    medida: "Ø 35 cm · 8 fatias", orbit: "20deg 55deg auto" },
+  { id: "acai", cat: "bowls", nome: "Bowl de Açaí", preco: 29.5,
+    desc: "Açaí cremoso de 400 ml com banana, morango, granola da casa e coco ralado.",
+    medida: "Ø 15 cm · 400 ml", orbit: "0deg 50deg auto" },
+  { id: "cheesecake", cat: "sobremesas", nome: "Cheesecake Frutas Vermelhas", preco: 24.0,
+    desc: "Torta inteira de cream cheese sobre base crocante, calda de frutas vermelhas, framboesas e mirtilos.",
+    medida: "Ø 18 cm · serve 8", orbit: "25deg 62deg auto" },
+  { id: "cappuccino", cat: "bebidas", nome: "Cappuccino", preco: 13.0,
+    desc: "Espresso duplo, leite vaporizado e espuma cremosa com canela. Xícara de 200 ml.",
+    medida: "xícara Ø 9 cm · 200 ml", orbit: "-30deg 62deg auto" },
+];
+
+const brl = new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL" });
+const arIcon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 7.5v9L12 21l8-4.5v-9z"/><path d="M4 7.5 12 12l8-4.5M12 12v9"/></svg>';
+
+const grid = document.getElementById("grid");
+grid.innerHTML = PRATOS.map(p => `
+  <article class="card" data-cat="${p.cat}">
+    <div class="stage">
+      <span class="size-chip">${p.medida}</span>
+      <button type="button" class="measure-toggle" id="medidas-${p.id}" aria-pressed="false">Medidas</button>
+      <model-viewer id="mv-${p.id}" src="modelos/${p.id}.glb.wasm" alt="Modelo 3D: ${p.nome}"
+        ar ar-modes="webxr scene-viewer quick-look" ar-scale="fixed" ar-placement="floor"
+        camera-controls touch-action="pan-y" auto-rotate auto-rotate-delay="1500" rotation-per-second="18deg"
+        camera-orbit="${p.orbit}" environment-image="neutral" shadow-intensity="1.1" shadow-softness="0.8"
+        exposure="1.05" interaction-prompt="none" loading="eager">
+        <button slot="hotspot-largura" class="hotspot" data-position="0 0 0"></button>
+        <button slot="hotspot-altura" class="hotspot" data-position="0 0 0"></button>
+        <button slot="ar-button" hidden></button>
+      </model-viewer>
+    </div>
+    <div class="body">
+      <div class="row"><h3>${p.nome}</h3><span class="price">${brl.format(p.preco)}</span></div>
+      <p class="desc">${p.desc}</p>
+      <div class="actions">
+        <button type="button" class="btn btn-ar" id="ar-${p.id}">${arIcon}Ver na minha mesa</button>
+      </div>
+      <p class="ar-note" id="nota-${p.id}" hidden>Este aparelho não abre realidade aumentada. Abra o cardápio no celular (Android com ARCore ou iPhone) para ver o prato na mesa.</p>
+    </div>
+  </article>`).join("");
+
+const fmt = v => (v * 100).toLocaleString("pt-BR", { maximumFractionDigits: 1 }) + " cm";
+
+PRATOS.forEach(p => {
+  const mv = document.getElementById("mv-" + p.id);
+  const stage = mv.parentElement;
+  const toggle = document.getElementById("medidas-" + p.id);
+  const arBtn = document.getElementById("ar-" + p.id);
+  const nota = document.getElementById("nota-" + p.id);
+
+  mv.addEventListener("load", () => {
+    const c = mv.getBoundingBoxCenter(), d = mv.getDimensions();
+    const minY = c.y - d.y / 2, maxZ = c.z + d.z / 2, maxX = c.x + d.x / 2;
+    mv.updateHotspot({ name: "hotspot-largura", position: `${c.x} ${minY} ${maxZ}` });
+    mv.updateHotspot({ name: "hotspot-altura", position: `${maxX} ${c.y} ${c.z}` });
+    mv.querySelector('[slot="hotspot-largura"]').textContent = "↔ " + fmt(d.x);
+    mv.querySelector('[slot="hotspot-altura"]').textContent = "↕ " + fmt(d.y);
+  });
+
+  toggle.addEventListener("click", () => {
+    const on = toggle.getAttribute("aria-pressed") !== "true";
+    toggle.setAttribute("aria-pressed", String(on));
+    stage.classList.toggle("show-measures", on);
+    if (on) mv.autoRotate = false;
+  });
+
+  arBtn.addEventListener("click", () => {
+    if (mv.canActivateAR) { mv.activateAR(); }
+    else { nota.hidden = false; }
+  });
+});
+
+document.querySelectorAll(".tabs button").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll(".tabs button").forEach(b => b.setAttribute("aria-pressed", String(b === btn)));
+    const cat = btn.dataset.cat;
+    document.querySelectorAll(".card").forEach(card => { card.hidden = !(cat === "todos" || card.dataset.cat === cat); });
+  });
+});
+</script>

@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><title>Gerar capas</title>
+<script type="module" src="https://cdn.jsdelivr.net/npm/@google/model-viewer@3.5.0/dist/model-viewer.min.js"></script>
+<style>body{margin:0;font:13px system-ui}model-viewer{width:640px;height:520px;background:transparent}</style>
+</head><body>
+<p id="st">Gerando…</p>
+<model-viewer id="mv" environment-image="neutral" exposure="1.05" shadow-intensity="1.1" shadow-softness="0.9" interaction-prompt="none"></model-viewer>
+<script type="module">
+// Página de apoio: tira uma "foto" de cada modelo 3D e salva em capas/<id>.webp (só funciona com o servidor local).
+const med = await (await fetch('medidas.json')).json();
+const mv = document.getElementById('mv'), st = document.getElementById('st');
+await customElements.whenDefined('model-viewer');
+const so = new URLSearchParams(location.search).get('m');
+const ids = so ? so.split(',') : Object.keys(med);
+let n = 0;
+for (const id of ids) {
+  const lanche = med[id].tipo === 'lanche';
+  mv.setAttribute('field-of-view', '24deg');
+  await new Promise((ok) => { mv.addEventListener('load', ok, { once: true }); mv.src = 'modelos/' + id + '.glb'; });
+  await new Promise((r) => setTimeout(r, 300));
+  const c = mv.getBoundingBoxCenter(), d = mv.getDimensions();
+  // enquadra pelo tamanho do prato: lanches mais de perto, porções de cima
+  const raio = lanche ? Math.max(d.x, d.z) * 1.05 : Math.max(d.x, d.z) * 1.65;
+  const alvoY = lanche ? 0.055 : c.y * 0.7;
+  mv.setAttribute('camera-target', `${lanche ? 0 : c.x}m ${alvoY}m ${lanche ? 0 : c.z}m`);
+  mv.setAttribute('camera-orbit', lanche ? `28deg 74deg ${raio}m` : `22deg 54deg ${raio}m`);
+  // pratos feitos a partir de fotos: tábua maior, cores da própria foto
+  if (med[id].foto) mv.setAttribute('tone-mapping', 'neutral'); else mv.removeAttribute('tone-mapping');
+  // mesmo ângulo e a MESMA distância real dos lanches desenhados (0,354 m — o visualizador afasta a câmera
+  // sozinho conforme o tamanho do modelo, então a trava é liberada só aqui), mirando no lanche
+  mv.setAttribute('min-camera-orbit', med[id].foto ? 'auto auto 0m' : 'auto auto auto');
+  if (med[id].foto) {
+    const a = med[id].alvo || { x: 0, y: 0.065, z: 0 };
+    mv.setAttribute('camera-target', `${a.x}m ${a.y - 0.01}m ${a.z}m`);
+    mv.setAttribute('camera-orbit', `28deg 74deg 0.354m`);
+  }
+  await mv.updateComplete;
+  mv.jumpCameraToGoal();
+  await new Promise((r) => setTimeout(r, 150));
+  mv.jumpCameraToGoal();
+  await new Promise((r) => setTimeout(r, 1200));
+  const blob = await mv.toBlob({ mimeType: 'image/webp', qualityArgument: 0.86, idealAspect: false });
+  await fetch('salvar-capa/' + id, { method: 'POST', body: blob });
+  st.textContent = `${++n}/${ids.length} ${id}`;
+}
+st.textContent = 'pronto ' + n;
+</script>
+</body></html>

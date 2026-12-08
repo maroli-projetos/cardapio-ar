@@ -1,0 +1,8 @@
+node_modules/
+*.log
+.env
+.env.*
+
+# Grandes demais para o GitHub (limite de 100 MB) - ficam só no computador
+lincoln/fotos-3d/original-3dgs.glb
+ferramentas/cloudflared.exe

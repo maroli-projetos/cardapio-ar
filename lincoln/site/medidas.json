@@ -1,0 +1,314 @@
+{
+ "abraham-lincoln": {
+  "tipo": "lanche",
+  "diametro": 11.4,
+  "altura": 10,
+  "base": "tábua 26 × 18 cm"
+ },
+ "abraham-lincoln-duplo": {
+  "tipo": "lanche",
+  "diametro": 11.4,
+  "altura": 12,
+  "base": "tábua 26 × 18 cm"
+ },
+ "lincoln-classico": {
+  "tipo": "lanche",
+  "diametro": 11.4,
+  "altura": 8,
+  "base": "tábua 26 × 18 cm"
+ },
+ "franklin-roosevelt": {
+  "tipo": "lanche",
+  "diametro": 11.4,
+  "altura": 9,
+  "base": "tábua 26 × 18 cm"
+ },
+ "essencial": {
+  "tipo": "lanche",
+  "diametro": 11.4,
+  "altura": 7.5,
+  "base": "tábua 26 × 18 cm"
+ },
+ "james-garfield": {
+  "tipo": "lanche",
+  "diametro": 11.6,
+  "altura": 10,
+  "base": "tábua 26 × 18 cm"
+ },
+ "thomas-jefferson": {
+  "tipo": "lanche",
+  "diametro": 11.6,
+  "altura": 10,
+  "base": "tábua 26 × 18 cm"
+ },
+ "richard-nixon": {
+  "tipo": "lanche",
+  "diametro": 11.4,
+  "altura": 9.5,
+  "base": "tábua 26 × 18 cm"
+ },
+ "lincoln-gold": {
+  "tipo": "lanche",
+  "diametro": 11.4,
+  "altura": 10,
+  "base": "tábua 26 × 18 cm"
+ },
+ "john-adams": {
+  "tipo": "lanche",
+  "diametro": 11.4,
+  "altura": 8.5,
+  "base": "tábua 26 × 18 cm"
+ },
+ "john-kennedy": {
+  "tipo": "lanche",
+  "diametro": 11.4,
+  "altura": 9,
+  "base": "tábua 26 × 18 cm"
+ },
+ "barack-obama": {
+  "tipo": "lanche",
+  "diametro": 11.4,
+  "altura": 9,
+  "base": "tábua 26 × 18 cm"
+ },
+ "chicken-bacon": {
+  "tipo": "lanche",
+  "diametro": 11.6,
+  "altura": 9,
+  "base": "tábua 26 × 18 cm"
+ },
+ "joe-biden": {
+  "tipo": "lanche",
+  "diametro": 11.4,
+  "altura": 9,
+  "base": "tábua 26 × 18 cm"
+ },
+ "lincoln-bbq": {
+  "tipo": "lanche",
+  "diametro": 11.4,
+  "altura": 9.5,
+  "base": "tábua 26 × 18 cm"
+ },
+ "donald-trump": {
+  "tipo": "lanche",
+  "diametro": 11.4,
+  "altura": 9.5,
+  "base": "tábua 26 × 18 cm"
+ },
+ "george-washington": {
+  "tipo": "lanche",
+  "diametro": 11.4,
+  "altura": 8,
+  "base": "tábua 26 × 18 cm"
+ },
+ "bill-clinton": {
+  "tipo": "lanche",
+  "diametro": 11.4,
+  "altura": 9.5,
+  "base": "tábua 26 × 18 cm"
+ },
+ "lincoln-american": {
+  "tipo": "lanche",
+  "diametro": 11.4,
+  "altura": 9,
+  "base": "tábua 26 × 18 cm"
+ },
+ "smash-single": {
+  "tipo": "lanche",
+  "diametro": 10.4,
+  "altura": 6.5,
+  "base": "tábua 26 × 18 cm"
+ },
+ "smash-salada-single": {
+  "tipo": "lanche",
+  "diametro": 10.4,
+  "altura": 8,
+  "base": "tábua 26 × 18 cm"
+ },
+ "smash-american-single": {
+  "tipo": "lanche",
+  "diametro": 10.4,
+  "altura": 7.5,
+  "base": "tábua 26 × 18 cm"
+ },
+ "smash-double": {
+  "tipo": "lanche",
+  "diametro": 10.4,
+  "altura": 7.5,
+  "base": "tábua 26 × 18 cm"
+ },
+ "smash-salada-double": {
+  "tipo": "lanche",
+  "diametro": 10.4,
+  "altura": 9,
+  "base": "tábua 26 × 18 cm"
+ },
+ "smash-american-double": {
+  "tipo": "lanche",
+  "diametro": 10.4,
+  "altura": 9,
+  "base": "tábua 26 × 18 cm"
+ },
+ "smash-triplo": {
+  "tipo": "lanche",
+  "diametro": 10.4,
+  "altura": 9,
+  "base": "tábua 26 × 18 cm"
+ },
+ "smash-salada-triplo": {
+  "tipo": "lanche",
+  "diametro": 10.4,
+  "altura": 10,
+  "base": "tábua 26 × 18 cm"
+ },
+ "smash-american-triplo": {
+  "tipo": "lanche",
+  "diametro": 10.4,
+  "altura": 10,
+  "base": "tábua 26 × 18 cm"
+ },
+ "combo-kids": {
+  "tipo": "lanche",
+  "diametro": 9.6,
+  "altura": 7,
+  "base": "tábua 26 × 18 cm"
+ },
+ "salada-caesar": {
+  "tipo": "porcao",
+  "diametro": 24,
+  "altura": 9.5
+ },
+ "panceta-500": {
+  "tipo": "porcao",
+  "diametro": 20,
+  "altura": 9
+ },
+ "tilapia-fritas-1kg": {
+  "tipo": "porcao",
+  "diametro": 26,
+  "altura": 9.5
+ },
+ "tilapia-500": {
+  "tipo": "porcao",
+  "diametro": 20,
+  "altura": 8
+ },
+ "frango-passarinho-1kg": {
+  "tipo": "porcao",
+  "diametro": 26,
+  "altura": 11.5
+ },
+ "fritas-cheddar-bacon-1kg": {
+  "tipo": "porcao",
+  "diametro": 26,
+  "altura": 10
+ },
+ "fritas-cheddar-bacon-500": {
+  "tipo": "porcao",
+  "diametro": 20,
+  "altura": 8.5
+ },
+ "aneis-cebola-450": {
+  "tipo": "porcao",
+  "diametro": 20,
+  "altura": 9
+ },
+ "fritas-bacon-1kg": {
+  "tipo": "porcao",
+  "diametro": 26,
+  "altura": 10
+ },
+ "fritas-bacon-500": {
+  "tipo": "porcao",
+  "diametro": 20,
+  "altura": 8.5
+ },
+ "fritas-1kg": {
+  "tipo": "porcao",
+  "diametro": 26,
+  "altura": 10
+ },
+ "fritas-500": {
+  "tipo": "porcao",
+  "diametro": 20,
+  "altura": 9
+ },
+ "rusticas-500": {
+  "tipo": "porcao",
+  "diametro": 20,
+  "altura": 10
+ },
+ "rusticas-1kg": {
+  "tipo": "porcao",
+  "diametro": 26,
+  "altura": 11
+ },
+ "rusticas-bacon-1kg": {
+  "tipo": "porcao",
+  "diametro": 26,
+  "altura": 10
+ },
+ "rusticas-bacon-500": {
+  "tipo": "porcao",
+  "diametro": 20,
+  "altura": 9
+ },
+ "batata-smile-250": {
+  "tipo": "porcao",
+  "diametro": 17,
+  "altura": 6.5
+ },
+ "batata-palito-infantil-250": {
+  "tipo": "porcao",
+  "diametro": 17,
+  "altura": 7
+ },
+ "lanche-foto": {
+  "tipo": "lanche",
+  "diametro": 11.5,
+  "altura": 13,
+  "base": "tábua 38 × 23 cm",
+  "foto": true,
+  "alvo": {
+   "x": 0.0163,
+   "z": 0.0045,
+   "y": 0.0719
+  }
+ },
+ "lanche-kiri": {
+  "tipo": "lanche",
+  "diametro": 11.5,
+  "altura": 13,
+  "base": "tábua 38 × 22 cm",
+  "foto": true,
+  "alvo": {
+   "x": 0.0163,
+   "z": 0.0049,
+   "y": 0.072
+  }
+ },
+ "lanche-video": {
+  "tipo": "lanche",
+  "diametro": 11.5,
+  "altura": 8.5,
+  "base": "tábua redonda Ø 23 cm",
+  "foto": true,
+  "alvo": {
+   "x": -0.0064,
+   "z": 0.0273,
+   "y": 0.0512
+  }
+ },
+ "lanche-3dgs": {
+  "tipo": "lanche",
+  "diametro": 11.5,
+  "altura": 8.9,
+  "base": "tábua redonda Ø 23 cm",
+  "foto": true,
+  "alvo": {
+   "x": 0.0276,
+   "z": -0.0046,
+   "y": 0.0529
+  }
+ }
+}
