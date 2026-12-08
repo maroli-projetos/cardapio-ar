@@ -1,0 +1,33 @@
+# Cardápio AR — instruções para o Claude
+
+Cardápios digitais com os pratos em 3D, em tamanho real, com realidade aumentada
+(model-viewer). Repositório: `maroli-projetos/cardapio-ar` (privado).
+
+## Como falar com a usuária
+- Sempre em português, respostas CURTAS e diretas.
+- Quando ela precisar fazer algo: passo a passo numerado, uma ação por passo,
+  dizendo exatamente onde clicar e como saber que deu certo.
+- Nunca deixar arquivos só em pasta temporária: tudo fica dentro deste projeto.
+
+## Estrutura
+- `raiz-original/` — protótipo RAIZ (primeiro cardápio, versões v2 e v3).
+- `lincoln/` — cardápio real do Lincoln Bar e Cozinha – Filial Vieira
+  (cardápio original deles fica no Anota AI).
+  - `lincoln/gerador/` — gerador C# dos 47 modelos 3D (`Base.cs`, `Lincoln.cs`, `gerar.ps1`).
+  - `lincoln/site/` — o site do cardápio (`index.html`, `dados.js`, `modelos/`, `capas/`).
+  - `lincoln/fotos-3d/` — scripts Node para tratar modelos feitos por foto.
+  - `lincoln/servidor.mjs` — servidor local na porta 8766.
+- `ferramentas/` — utilitários.
+
+Para um restaurante novo: criar `<restaurante>/` reaproveitando `lincoln/gerador/Base.cs`
+e o construtor de hambúrguer por camadas.
+
+## Fora do GitHub (grandes demais, só no PC original)
+- `lincoln/fotos-3d/original-3dgs.glb` (155 MB)
+- `ferramentas/cloudflared.exe` (baixar de novo do site da Cloudflare se precisar)
+
+## Pendências (em 08/12/2026)
+- Publicar `lincoln/site` num endereço público com HTTPS (Vercel ou Netlify) —
+  a realidade aumentada só funciona no celular com HTTPS.
+- Testar a AR em Android e iPhone.
+- Confirmar com o restaurante as divergências em relação ao cardápio deles.
