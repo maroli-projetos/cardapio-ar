@@ -1,0 +1,504 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lincoln Bar e Cozinha · Os mais pedidos em 3D</title>
+<meta name="description" content="Cardápio do Lincoln Bar e Cozinha em 3D: veja cada lanche e porção na sua mesa, em tamanho real, antes de pedir.">
+<meta name="theme-color" content="#262626">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<script type="module" src="https://cdn.jsdelivr.net/npm/@google/model-viewer@3.5.0/dist/model-viewer.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js" defer></script>
+<script src="dados.js"></script>
+<style>
+/* Cores da casa: preto e cinza na maior parte, branco do logo, laranja só em detalhes (faixa, botões, item ativo) */
+:root {
+  --bg: #2f2f2f; --bg-2: #282828; --card: #262626; --line: #424242; --ink: #ffffff; --ink-2: #e4e4e4; --muted: #a6a6a6;
+  --accent: #ffa00e; --accent-ink: #1b1b1b; --sub: #c9c9c9; --stage: radial-gradient(120% 90% at 50% 35%, #454545 0%, #2c2c2c 58%, #232323 100%);
+  --shadow: 0 1px 0 rgba(255,255,255,.04) inset, 0 18px 40px -24px rgba(0,0,0,.75);
+  color-scheme: dark;
+}
+:root[data-theme="light"] {
+  --bg: #f3f3f3; --bg-2: #eaeaea; --card: #ffffff; --line: #dcdcdc; --ink: #1c1c1c; --ink-2: #333333; --muted: #6e6e6e;
+  --accent: #ffa00e; --accent-ink: #1b1b1b; --sub: #555555; --stage: radial-gradient(120% 90% at 50% 35%, #ffffff 0%, #efefef 60%, #e3e3e3 100%);
+  --shadow: 0 18px 40px -26px rgba(0,0,0,.3); color-scheme: light;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 128px; -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 400 16px/1.5 "DM Sans", system-ui, sans-serif; overflow-x: hidden; }
+img { display: block; max-width: 100%; }
+button { font: inherit; color: inherit; }
+a { color: inherit; }
+.wrap { width: min(1180px, 100% - 32px); margin-inline: auto; }
+.display { font-family: Anton, Impact, "Arial Narrow", sans-serif; font-weight: 400; text-transform: uppercase; letter-spacing: .01em; line-height: .95; }
+.serif { font-family: "Instrument Serif", Georgia, serif; font-style: italic; font-weight: 400; }
+.kicker { font-size: 12px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--accent); }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+
+/* ---------- topo ---------- */
+.topo { position: sticky; top: 0; z-index: 30; background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-bottom: 1px solid var(--line); }
+.topo .wrap { display: flex; align-items: center; gap: 12px; height: 64px; }
+.logo { width: 42px; height: 42px; border-radius: 50%; background: #111; object-fit: cover; flex: none; border: 1px solid var(--line); }
+.marca { display: grid; line-height: 1.15; min-width: 0; }
+.marca b { font-size: 15px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.marca span { font-size: 12px; color: var(--muted); white-space: nowrap; }
+.marca span i { font-style: normal; color: #5cc17a; }
+.topo .acoes { margin-left: auto; display: flex; gap: 8px; align-items: center; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 0 18px; border-radius: 999px; border: 1px solid var(--line); background: transparent; cursor: pointer; text-decoration: none; font-weight: 700; font-size: 14px; white-space: nowrap; transition: transform .15s ease, background .2s ease, border-color .2s ease; }
+.btn:hover { border-color: var(--ink-2); }
+.btn:active { transform: scale(.97); }
+.btn-acc { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.btn-acc:hover { border-color: var(--accent); filter: brightness(1.08); }
+.btn svg { width: 18px; height: 18px; flex: none; }
+.icone { width: 44px; padding: 0; }
+@media (max-width: 560px) { .topo .pedir span { display: none; } .topo .pedir { width: 44px; padding: 0; } }
+
+/* ---------- abertura ---------- */
+.faixa { height: 130px; background: var(--accent); }
+.abertura { position: relative; padding: 0 0 24px; }
+.cartao-abertura { position: relative; margin-top: -78px; padding: 74px 36px 36px; background: var(--card); border: 1px solid var(--line); border-radius: 30px; box-shadow: var(--shadow); }
+.logo-grande { position: absolute; left: 50%; top: 0; width: 112px; height: 112px; transform: translate(-50%, -50%); border-radius: 50%; background: #2b2b2b; border: 6px solid var(--card); object-fit: cover; }
+@media (max-width: 700px) { .faixa { height: 96px; } .cartao-abertura { margin-top: -58px; padding: 62px 16px 16px; border-radius: 24px; } .logo-grande { width: 92px; height: 92px; } }
+.abertura .topo-abertura { display: grid; grid-template-columns: 1.05fr 1fr; gap: 24px; align-items: center; }
+.abertura h1 { font-size: clamp(44px, 7.4vw, 96px); margin: 14px 0 18px; }
+.abertura h1 em { font-style: normal; color: var(--accent); }
+.abertura p.lead { font-size: clamp(16px, 1.6vw, 19px); color: var(--ink-2); max-width: 46ch; margin: 0 0 26px; }
+.abertura .botoes { display: flex; flex-wrap: wrap; gap: 10px; }
+.palco { position: relative; aspect-ratio: 1 / 1; border-radius: 28px; background: var(--stage); border: 1px solid var(--line); box-shadow: var(--shadow); overflow: hidden; }
+.palco model-viewer { position: absolute; inset: 0; width: 100%; height: 100%; --poster-color: transparent; --progress-bar-color: var(--accent); }
+.selo-medida { position: absolute; left: 16px; bottom: 16px; display: flex; gap: 14px; padding: 10px 14px; border-radius: 14px; background: color-mix(in srgb, var(--bg) 78%, transparent); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); border: 1px solid var(--line); font-size: 12px; color: var(--muted); }
+.selo-medida b { display: block; font-size: 17px; color: var(--ink); font-weight: 700; }
+.selo-real { position: absolute; right: 16px; top: 16px; padding: 6px 10px; border-radius: 999px; background: var(--accent); color: var(--accent-ink); font-size: 11px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
+.palco .nome-palco { position: absolute; left: 18px; top: 16px; }
+.palco .nome-palco b { display: block; font-family: Anton, Impact, sans-serif; text-transform: uppercase; font-weight: 400; font-size: 22px; letter-spacing: .02em; }
+.palco .nome-palco span { color: var(--muted); font-size: 14px; }
+@media (max-width: 560px) { .selo-real { top: auto; bottom: 16px; } .palco .nome-palco b { font-size: 19px; } }
+@media (max-width: 860px) {
+  .abertura { padding-top: 20px; }
+  .abertura .topo-abertura { grid-template-columns: 1fr; }
+  .palco { aspect-ratio: 4 / 3.4; order: -1; }
+}
+
+.passos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 34px 0 8px; padding: 0; list-style: none; counter-reset: p; }
+.passos li { counter-increment: p; display: flex; gap: 12px; align-items: flex-start; padding: 16px; border: 1px solid var(--line); border-radius: 18px; background: var(--bg-2); font-size: 14px; color: var(--ink-2); }
+.passos li::before { content: counter(p); flex: none; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: var(--ink); color: var(--bg); font-weight: 700; font-size: 14px; }
+.passos b { display: block; color: var(--ink); font-size: 15px; }
+@media (max-width: 700px) { .passos { grid-template-columns: 1fr; gap: 8px; } }
+
+/* ---------- navegação de categorias ---------- */
+.cats { position: sticky; top: 64px; z-index: 20; background: color-mix(in srgb, var(--bg) 92%, transparent); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-bottom: 1px solid var(--line); }
+.cats .wrap { display: flex; gap: 8px; overflow-x: auto; padding: 10px 0; scrollbar-width: none; }
+.cats .wrap::-webkit-scrollbar { display: none; }
+.cats a { flex: none; padding: 9px 15px; border-radius: 999px; border: 1px solid var(--line); text-decoration: none; font-size: 14px; font-weight: 500; color: var(--ink-2); transition: background .2s, color .2s, border-color .2s; }
+.cats a[aria-current="true"] { color: var(--accent); border-color: var(--accent); box-shadow: inset 0 -3px 0 var(--accent); }
+
+/* ---------- seções ---------- */
+.secao { padding: 46px 0 8px; }
+.secao-cab { display: flex; align-items: end; justify-content: space-between; gap: 16px; margin-bottom: 20px; }
+.secao h2 { font-size: clamp(34px, 4.6vw, 54px); margin: 6px 0 0; }
+.secao-cab p { margin: 0; color: var(--muted); font-size: 14px; max-width: 38ch; text-align: right; }
+@media (max-width: 700px) { .secao-cab { display: block; } .secao-cab p { text-align: left; margin-top: 8px; } }
+
+.grade { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 16px; }
+.trilho { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(260px, 300px); gap: 16px; overflow-x: auto; padding-bottom: 8px; scroll-snap-type: x mandatory; scrollbar-width: thin; }
+.trilho > * { scroll-snap-align: start; }
+
+.card { position: relative; display: flex; flex-direction: column; background: var(--card); border: 1px solid var(--line); border-radius: 22px; overflow: hidden; box-shadow: var(--shadow); transition: transform .25s ease, border-color .25s ease; }
+.card:hover { transform: translateY(-3px); border-color: color-mix(in srgb, var(--accent) 45%, var(--line)); }
+.foto { position: relative; display: block; width: 100%; aspect-ratio: 16 / 12; padding: 0; border: 0; background: var(--stage); cursor: pointer; overflow: hidden; }
+.foto img { width: 100%; height: 100%; object-fit: contain; transform: scale(1.02); transition: transform .5s cubic-bezier(.2,.7,.2,1); }
+.card:hover .foto img { transform: scale(1.07); }
+.foto .tag3d { position: absolute; left: 12px; top: 12px; display: inline-flex; align-items: center; gap: 6px; padding: 5px 9px; border-radius: 999px; background: color-mix(in srgb, var(--bg) 70%, transparent); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--ink); border: 1px solid var(--line); }
+.foto .tag3d svg { width: 14px; height: 14px; color: var(--accent); }
+.tag-extra { position: absolute; right: 12px; top: 12px; padding: 5px 9px; border-radius: 999px; background: var(--accent); color: var(--accent-ink); font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+.card .corpo { display: flex; flex-direction: column; gap: 6px; padding: 16px 16px 14px; flex: 1; }
+.card h3 { margin: 0; font-family: Anton, Impact, sans-serif; font-weight: 400; text-transform: uppercase; font-size: 23px; letter-spacing: .015em; line-height: 1.05; }
+.card .sub { margin: 0; font-size: 18px; color: var(--sub); line-height: 1.2; }
+.card .desc { margin: 2px 0 0; font-size: 14px; color: var(--muted); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.tamanhos { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+.tamanhos button { min-height: 34px; padding: 0 11px; border-radius: 999px; border: 1px solid var(--line); background: transparent; font-size: 13px; cursor: pointer; color: var(--ink-2); }
+.tamanhos button[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.card .pe { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: auto; padding-top: 12px; }
+.preco { font-weight: 700; font-size: 19px; font-variant-numeric: tabular-nums; }
+.preco small { font-size: 13px; font-weight: 500; color: var(--muted); margin-right: 2px; }
+.card .pe .btn { min-height: 40px; padding: 0 14px; font-size: 13px; }
+
+.lista { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 0 32px; margin: 0; padding: 0; list-style: none; }
+.lista li { display: flex; align-items: baseline; gap: 10px; padding: 14px 0; border-bottom: 1px dashed var(--line); }
+.lista .n { font-weight: 700; }
+.lista .s { color: var(--muted); font-size: 14px; }
+.lista .o { display: block; color: var(--muted); font-size: 12px; }
+.lista .dots { flex: 1; }
+.lista .preco { font-size: 16px; }
+
+/* ---------- ficha do prato ---------- */
+.ficha { position: fixed; inset: 0; z-index: 60; display: grid; place-items: center; padding: 16px; background: rgba(8,6,4,.62); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); opacity: 0; visibility: hidden; transition: opacity .25s ease, visibility 0s linear .25s; }
+.ficha.aberta { opacity: 1; visibility: visible; transition: opacity .25s ease; }
+.ficha .caixa { position: relative; width: min(1040px, 100%); max-height: calc(100dvh - 32px); display: grid; grid-template-columns: 1.15fr 1fr; background: var(--card); border: 1px solid var(--line); border-radius: 26px; overflow: hidden; transform: translateY(14px) scale(.985); transition: transform .3s cubic-bezier(.2,.7,.2,1); }
+.ficha.aberta .caixa { transform: none; }
+.ficha .vista { position: relative; min-height: 420px; background: var(--stage); }
+.ficha model-viewer { position: absolute; inset: 0; width: 100%; height: 100%; --poster-color: transparent; --progress-bar-color: var(--accent); }
+.ficha .info { padding: 28px 26px 22px; display: flex; flex-direction: column; gap: 12px; overflow-y: auto; }
+.ficha h2 { font-size: clamp(32px, 4vw, 46px); margin: 0; }
+.ficha .sub { font-size: 22px; color: var(--sub); margin: -4px 0 0; }
+.ficha .desc { margin: 0; color: var(--ink-2); font-size: 15px; }
+.ficha .nota3d { margin: 0; font-size: 13px; color: var(--muted); border-left: 2px solid var(--accent); padding-left: 10px; }
+.medidas { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin: 4px 0; }
+.medidas div { padding: 12px 14px; border-radius: 14px; background: var(--bg-2); border: 1px solid var(--line); }
+.medidas span { display: block; font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); font-weight: 700; }
+.medidas b { font-size: 22px; font-variant-numeric: tabular-nums; }
+.medidas small { display: block; color: var(--muted); font-size: 12px; }
+.ficha .linha-preco { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: auto; padding-top: 10px; border-top: 1px solid var(--line); }
+.ficha .linha-preco .preco { font-size: 26px; }
+.ficha .botoes { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.ficha .botoes .btn { min-height: 50px; font-size: 15px; }
+.fechar { position: absolute; right: 12px; top: 12px; z-index: 3; width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--line); background: color-mix(in srgb, var(--card) 85%, transparent); display: grid; place-items: center; cursor: pointer; }
+.fechar svg { width: 18px; height: 18px; }
+.dica-giro { position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%); padding: 6px 12px; border-radius: 999px; background: color-mix(in srgb, var(--bg) 70%, transparent); font-size: 12px; color: var(--muted); pointer-events: none; white-space: nowrap; }
+.qr { display: none; gap: 14px; align-items: center; padding: 14px; border-radius: 16px; background: var(--bg-2); border: 1px solid var(--line); font-size: 14px; color: var(--ink-2); }
+.qr.visivel { display: flex; }
+.qr .codigo { flex: none; width: 112px; height: 112px; padding: 6px; border-radius: 10px; background: #fff; }
+.qr .codigo img, .qr .codigo svg { width: 100%; height: 100%; }
+.qr b { display: block; color: var(--ink); }
+@media (max-width: 820px) {
+  .ficha { padding: 0; place-items: end stretch; }
+  .ficha .caixa { grid-template-columns: 1fr; max-height: 94dvh; border-radius: 24px 24px 0 0; overflow-y: auto; transform: translateY(40px); }
+  .ficha .vista { min-height: 0; aspect-ratio: auto; height: min(86vw, 50dvh); }
+  .ficha .info { padding: 18px 16px calc(18px + env(safe-area-inset-bottom)); overflow: visible; }
+  .ficha .botoes { position: sticky; bottom: 0; z-index: 2; margin: 0 -16px calc(-18px - env(safe-area-inset-bottom)); padding: 10px 16px calc(12px + env(safe-area-inset-bottom)); background: var(--card); border-top: 1px solid var(--line); }
+}
+
+/* ---------- rodapé ---------- */
+.rodape { margin-top: 64px; padding: 40px 0 calc(40px + env(safe-area-inset-bottom)); border-top: 1px solid var(--line); background: var(--bg-2); color: var(--muted); font-size: 14px; }
+.rodape .wrap { display: grid; grid-template-columns: 1.2fr 1fr; gap: 24px; }
+.rodape b { color: var(--ink); }
+.rodape p { margin: 0 0 8px; }
+@media (max-width: 700px) { .rodape .wrap { grid-template-columns: 1fr; } }
+.aviso { position: fixed; left: 50%; bottom: 24px; z-index: 80; transform: translate(-50%, 20px); max-width: calc(100% - 32px); padding: 12px 18px; border-radius: 14px; background: var(--ink); color: var(--bg); font-size: 14px; opacity: 0; pointer-events: none; transition: opacity .25s, transform .25s; }
+.aviso.on { opacity: 1; transform: translate(-50%, 0); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
+}
+</style>
+</head>
+<body>
+
+<header class="topo">
+  <div class="wrap">
+    <img class="logo" id="logo" alt="Logo do Lincoln" width="42" height="42">
+    <div class="marca"><b>Lincoln Bar e Cozinha</b><span><i>●</i> <span id="horario"></span> · Filial Vieira</span></div>
+    <div class="acoes">
+      <button class="btn icone" id="tema" type="button" aria-label="Trocar tema claro ou escuro">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg>
+      </button>
+      <a class="btn btn-acc pedir" id="pedir-topo" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7h14l-1.3 9.1a2 2 0 0 1-2 1.7H8.3a2 2 0 0 1-2-1.7L5 7Z"/><path d="M9 7V6a3 3 0 0 1 6 0v1"/></svg>
+        <span>Fazer pedido</span>
+      </a>
+    </div>
+  </div>
+</header>
+
+<main>
+<div class="faixa" aria-hidden="true"></div>
+<section class="abertura" aria-labelledby="titulo">
+  <div class="wrap cartao-abertura">
+  <img class="logo-grande" id="logo-grande" alt="Lincoln Bar e Cozinha" width="112" height="112">
+  <div class="topo-abertura">
+    <div>
+      <span class="kicker">Cardápio em realidade aumentada</span>
+      <h1 class="display" id="titulo">Veja o lanche na sua mesa <em>antes de pedir.</em></h1>
+      <p class="lead">Cada hambúrguer e cada porção do Lincoln em 3D, no tamanho real. Gire com o dedo, compare 500 g com 1 kg e coloque o prato na mesa pela câmera do celular.</p>
+      <div class="botoes">
+        <button class="btn btn-acc" type="button" id="ar-abertura">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 7.5v9L12 21l8-4.5v-9L12 3Z"/><path d="m4 7.5 8 4.5 8-4.5M12 12v9"/></svg>
+          Ver na minha mesa
+        </button>
+        <a class="btn" href="#mais-pedidos">Ver os mais pedidos</a>
+      </div>
+    </div>
+    <div class="palco">
+      <model-viewer id="mv-abertura" src="modelos/lanche-foto.glb" alt="Hambúrguer Abraham Lincoln em 3D" camera-controls touch-action="pan-y" auto-rotate auto-rotate-delay="0" rotation-per-second="18deg"
+        environment-image="neutral" exposure="1.05" shadow-intensity="1.1" shadow-softness="0.9" camera-orbit="25deg 70deg 0.82m" max-camera-orbit="auto 86deg auto" camera-target="0m 0.05m 0m" field-of-view="26deg" interaction-prompt="none"
+        ar ar-modes="webxr scene-viewer quick-look" ar-scale="fixed" ar-placement="floor" disable-zoom>
+        <button slot="ar-button" hidden></button>
+      </model-viewer>
+      <div class="nome-palco"><b>Abraham Lincoln</b><span class="serif">Bacon e cebola caramelizada</span></div>
+      <span class="selo-real">Tamanho real</span>
+      <div class="selo-medida" id="medida-abertura"></div>
+    </div>
+  </div>
+  </div>
+  <div class="wrap">
+    <ol class="passos">
+      <li><div><b>Escolha o prato</b>Toque na foto para abrir em 3D e girar.</div></li>
+      <li><div><b>Toque em "Ver na minha mesa"</b>O celular abre a câmera.</div></li>
+      <li><div><b>Aponte para a mesa</b>O prato aparece do tamanho que chega até você.</div></li>
+    </ol>
+  </div>
+</section>
+
+
+<div id="secoes"></div>
+</main>
+
+<footer class="rodape">
+  <div class="wrap">
+    <div>
+      <p><b>Lincoln Bar e Cozinha · Filial Vieira</b></p>
+      <p id="rodape-info"></p>
+      <p>Os pedidos e o pagamento continuam pelo cardápio online do Anota AI.</p>
+    </div>
+    <div>
+      <p><b>Sobre os modelos 3D</b></p>
+      <p>Os pratos em 3D são ilustrações feitas a partir da descrição de cada item, com medidas reais de pão, carne e travessa. A montagem de verdade pode variar um pouco.</p>
+    </div>
+  </div>
+</footer>
+
+<div class="ficha" id="ficha" role="dialog" aria-modal="true" aria-labelledby="f-nome" aria-hidden="true">
+  <div class="caixa">
+    <button class="fechar" id="f-fechar" type="button" aria-label="Fechar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    <div class="vista">
+      <model-viewer id="mv-f" camera-controls max-camera-orbit="auto 86deg auto" touch-action="none" environment-image="neutral" exposure="1.05" shadow-intensity="1.1" shadow-softness="0.9" interaction-prompt="none"
+        field-of-view="26deg" ar ar-modes="webxr scene-viewer quick-look" ar-scale="fixed" ar-placement="floor">
+        <button slot="ar-button" hidden></button>
+      </model-viewer>
+      <span class="dica-giro">Arraste para girar · pinça para aproximar</span>
+    </div>
+    <div class="info">
+      <span class="kicker" id="f-cat"></span>
+      <h2 class="display" id="f-nome"></h2>
+      <p class="sub serif" id="f-sub"></p>
+      <p class="desc" id="f-desc"></p>
+      <p class="nota3d" id="f-nota3d" hidden></p>
+      <div class="tamanhos" id="f-tam" role="group" aria-label="Tamanho"></div>
+      <div class="medidas" id="f-med"></div>
+      <div class="qr" id="f-qr" aria-live="polite">
+        <div class="codigo" id="f-qrcode"></div>
+        <div><b>Abra no celular para ver na mesa</b>Aponte a câmera do celular para o código. A realidade aumentada funciona em celulares Android e iPhone.</div>
+      </div>
+      <div class="linha-preco">
+        <span class="preco" id="f-preco"></span>
+      </div>
+      <div class="botoes">
+        <button class="btn btn-acc" type="button" id="f-ar">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 7.5v9L12 21l8-4.5v-9L12 3Z"/><path d="m4 7.5 8 4.5 8-4.5M12 12v9"/></svg>
+          Ver na mesa
+        </button>
+        <a class="btn" id="f-pedir" target="_blank" rel="noopener">Pedir no Anota AI</a>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="aviso" id="aviso" role="status" aria-live="polite"></div>
+
+<script>
+(() => {
+  const $ = (id) => document.getElementById(id);
+  const L = window.LOJA, CATS = window.CATEGORIAS, ITENS = window.ITENS;
+  const porId = Object.fromEntries(ITENS.map((i) => [i.id, i]));
+  let MED = {};
+  const fmt = (v) => v.toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  const cm = (v) => v.toLocaleString("pt-BR", { maximumFractionDigits: 1 }) + " cm";
+  const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const tem3d = (it) => !!(it.modelo || it.variantes);
+  const varDe = (it, k) => it.variantes ? it.variantes[k || 0] : { preco: it.preco, modelo: it.modelo };
+
+  // ---------- tema ----------
+  try { const t = localStorage.getItem("lincoln-tema"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+  $("tema").onclick = () => {
+    const escuro = document.documentElement.dataset.theme !== "light";
+    const novo = escuro ? "light" : "dark";
+    document.documentElement.dataset.theme = novo;
+    try { localStorage.setItem("lincoln-tema", novo); } catch (e) {}
+  };
+
+  // ---------- topo ----------
+  $("logo").src = L.logo; $("logo-grande").src = L.logo;
+  $("horario").textContent = L.horario;
+  $("pedir-topo").href = L.pedir;
+  $("f-pedir").href = L.pedir;
+  $("rodape-info").textContent = L.horario + " · " + L.pedidoMin;
+
+  // ---------- cartões ----------
+  const ICO3D = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 7.5v9L12 21l8-4.5v-9L12 3Z"/><path d="m4 7.5 8 4.5 8-4.5M12 12v9"/></svg>';
+  function cartao(it) {
+    const v = varDe(it, 0);
+    const extra = (it.tags || []).includes("novo") ? '<span class="tag-extra">Novidade</span>' : (it.tags || []).includes("vegetariano") ? '<span class="tag-extra">Vegetariano</span>' : "";
+    const tam = it.variantes ? `<div class="tamanhos" role="group" aria-label="Tamanho de ${esc(it.nome)}">${it.variantes.map((x, k) => `<button type="button" data-k="${k}" aria-pressed="${k === 0}">${esc(x.rotulo)}</button>`).join("")}</div>` : "";
+    return `<article class="card" data-id="${it.id}" data-k="0">
+      <button class="foto" type="button" aria-label="Abrir ${esc(it.nome)} em 3D">
+        <img src="capas/${v.modelo}.webp" alt="" loading="lazy" decoding="async" width="640" height="520">
+        <span class="tag3d">${ICO3D} 3D · tamanho real</span>${extra}
+      </button>
+      <div class="corpo">
+        <h3>${esc(it.nome)}</h3>
+        <p class="sub serif">${esc(it.sub)}</p>
+        <p class="desc">${esc(it.desc)}</p>
+        ${tam}
+        <div class="pe">
+          <span class="preco"><small>R$</small>${fmt(v.preco)}</span>
+          <button class="btn btn-acc ver" type="button">Ver em 3D</button>
+        </div>
+      </div>
+    </article>`;
+  }
+  function linha(it) {
+    return `<li><span><span class="n">${esc(it.nome)}</span> <span class="s">${esc(it.sub || "")}</span>${it.obs ? `<span class="o">${esc(it.obs)}</span>` : ""}</span><span class="dots"></span><span class="preco"><small>R$</small>${fmt(it.preco)}</span></li>`;
+  }
+  const textosCat = {
+    hamburgueres: "Pão macio ou brioche e carne artesanal de 160 g. Cada lanche leva o nome de um presidente americano.",
+    smash: "Carnes de 100 g prensadas na chapa com manteiga. Troque o tamanho e veja a diferença em 3D.",
+    porcoes: "Compare 500 g e 1 kg na sua mesa antes de escolher.",
+    kids: "Para a criançada."
+  };
+  let html = `<section class="secao" id="mais-pedidos" aria-labelledby="h-mp"><div class="wrap">
+      <div class="secao-cab"><div><span class="kicker">Destaques</span><h2 class="display" id="h-mp">Os mais pedidos do Lincoln</h2></div></div>
+      <div class="grade">${window.MAIS_PEDIDOS.map((id) => cartao(porId[id])).join("")}</div>
+      <p style="margin-top:28px;text-align:center"><a class="btn" href="index.html">Ver o cardápio completo</a></p></div></section>`;
+  if (false) // nesta versão só aparecem os mais pedidos
+  for (const c of CATS) {
+    const itens = ITENS.filter((i) => i.cat === c.id);
+    const com = itens.filter(tem3d), sem = itens.filter((i) => !tem3d(i));
+    html += `<section class="secao" id="${c.id}" aria-labelledby="h-${c.id}"><div class="wrap">
+      <div class="secao-cab"><div><span class="kicker">${com.length ? com.length + (com.length > 1 ? " pratos em 3D" : " prato em 3D") : itens.length + " itens"}</span><h2 class="display" id="h-${c.id}">${esc(c.nome)}</h2></div>${textosCat[c.id] ? `<p>${textosCat[c.id]}</p>` : ""}</div>
+      ${com.length ? `<div class="grade">${com.map(cartao).join("")}</div>` : ""}
+      ${sem.length ? `<ul class="lista" ${com.length ? 'style="margin-top:20px"' : ""}>${sem.map(linha).join("")}</ul>` : ""}
+    </div></section>`;
+  }
+  $("secoes").innerHTML = html;
+  if ($("cats")) $("cats").innerHTML = [`<a href="#mais-pedidos">Mais pedidos</a>`].concat(CATS.map((c) => `<a href="#${c.id}">${esc(c.curto)}</a>`)).join("");
+
+  // troca de tamanho no cartão
+  $("secoes").addEventListener("click", (e) => {
+    const card = e.target.closest(".card"); if (!card) return;
+    const it = porId[card.dataset.id];
+    const tb = e.target.closest(".tamanhos button");
+    if (tb) {
+      const k = +tb.dataset.k; card.dataset.k = k;
+      card.querySelectorAll(".tamanhos button").forEach((b) => b.setAttribute("aria-pressed", b === tb));
+      const v = varDe(it, k);
+      card.querySelector(".foto img").src = `capas/${v.modelo}.webp`;
+      card.querySelector(".preco").innerHTML = `<small>R$</small>${fmt(v.preco)}`;
+      return;
+    }
+    if (e.target.closest(".foto, .ver")) abrir(it.id, +card.dataset.k || 0);
+  });
+
+  // categoria ativa no menu
+  const links = [...document.querySelectorAll(".cats a")];
+  const secoes = [...document.querySelectorAll(".secao")];
+  let ativa = "";
+  function marcarAtiva() {
+    let id = secoes[0].id;
+    for (const s of secoes) if (s.getBoundingClientRect().top <= 180) id = s.id;
+    if (window.scrollY < secoes[0].offsetTop - 300) id = "";
+    if (id === ativa) return; ativa = id;
+    links.forEach((a) => { const on = a.getAttribute("href") === "#" + id; a.setAttribute("aria-current", on);
+      if (on) { const nav = a.parentElement; nav.scrollTo({ left: a.offsetLeft - nav.clientWidth / 2 + a.clientWidth / 2, behavior: "smooth" }); } });
+  }
+  addEventListener("scroll", () => requestAnimationFrame(marcarAtiva), { passive: true });
+  marcarAtiva();
+
+  // ---------- medidas ----------
+  function blocoMedidas(modelo) {
+    const m = MED[modelo]; if (!m) return "";
+    if (m.tipo === "lanche") return `<div><span>Diâmetro do pão</span><b>${cm(m.diametro)}</b></div><div><span>Altura do lanche</span><b>${cm(m.altura)}</b></div>`;
+    return `<div><span>Travessa</span><b>Ø ${cm(m.diametro)}</b></div><div><span>Altura</span><b>${cm(m.altura)}</b><small>com a porção</small></div>`;
+  }
+  fetch("medidas.json").then((r) => r.json()).then((j) => {
+    MED = j;
+    const m = MED[(porId["abraham-lincoln"] || {}).modelo || "abraham-lincoln"];
+    if (m) $("medida-abertura").innerHTML = `<span><b>${cm(m.diametro)}</b>diâmetro</span><span><b>${cm(m.altura)}</b>altura</span>`;
+    if (atual) mostrarVariante();
+  }).catch(() => {});
+
+  // ---------- ficha 3D ----------
+  const ficha = $("ficha"), mvF = $("mv-f");
+  let atual = null, k = 0, ultimoFoco = null;
+  function mostrarVariante() {
+    const v = varDe(atual, k);
+    const lanche = (MED[v.modelo] || {}).tipo !== "porcao" && atual.cat !== "porcoes" && !/batata/.test(atual.id);
+    mvF.setAttribute("camera-orbit", lanche ? "25deg 74deg auto" : "20deg 56deg auto");
+    if (mvF.getAttribute("src") !== `modelos/${v.modelo}.glb`) mvF.src = `modelos/${v.modelo}.glb`;
+    mvF.alt = `${atual.nome} em 3D`;
+    $("f-preco").innerHTML = `<small>R$</small>${fmt(v.preco)}`;
+    $("f-desc").textContent = v.desc || atual.desc;
+    $("f-med").innerHTML = blocoMedidas(v.modelo);
+    $("f-tam").querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", +b.dataset.k === k));
+    history.replaceState(null, "", `#prato=${atual.id}${atual.variantes ? "&t=" + k : ""}`);
+    if ($("f-qr").classList.contains("visivel")) desenharQR();
+  }
+  function abrir(id, kk) {
+    atual = porId[id]; k = kk || 0; if (!atual) return;
+    ultimoFoco = document.activeElement;
+    $("f-cat").textContent = (CATS.find((c) => c.id === atual.cat) || {}).nome || "";
+    $("f-nome").textContent = atual.nome;
+    $("f-sub").textContent = atual.sub;
+    $("f-nota3d").hidden = !atual.nota3d; $("f-nota3d").textContent = atual.nota3d || "";
+    $("f-tam").innerHTML = atual.variantes ? atual.variantes.map((x, i) => `<button type="button" data-k="${i}">${esc(x.rotulo)}</button>`).join("") : "";
+    $("f-qr").classList.remove("visivel");
+    mostrarVariante();
+    ficha.classList.add("aberta"); ficha.setAttribute("aria-hidden", "false");
+    document.body.style.overflow = "hidden";
+    setTimeout(() => $("f-fechar").focus(), 50);
+  }
+  function fechar() {
+    ficha.classList.remove("aberta"); ficha.setAttribute("aria-hidden", "true");
+    document.body.style.overflow = "";
+    history.replaceState(null, "", location.pathname + location.search);
+    atual = null;
+    if (ultimoFoco) ultimoFoco.focus();
+  }
+  $("f-fechar").onclick = fechar;
+  ficha.addEventListener("click", (e) => { if (e.target === ficha) fechar(); });
+  document.addEventListener("keydown", (e) => {
+    if (!atual) return;
+    if (e.key === "Escape") fechar();
+    if (e.key === "Tab") { // mantém o foco dentro da ficha
+      const f = [...ficha.querySelectorAll("button, a[href]")].filter((x) => x.offsetParent);
+      if (!f.length) return;
+      if (e.shiftKey && document.activeElement === f[0]) { e.preventDefault(); f[f.length - 1].focus(); }
+      else if (!e.shiftKey && document.activeElement === f[f.length - 1]) { e.preventDefault(); f[0].focus(); }
+    }
+  });
+  $("f-tam").addEventListener("click", (e) => { const b = e.target.closest("button"); if (!b) return; k = +b.dataset.k; mostrarVariante(); });
+
+  // ---------- realidade aumentada ----------
+  function desenharQR() {
+    if (!window.qrcode) { $("f-qrcode").textContent = ""; return; }
+    const q = qrcode(0, "M"); q.addData(location.href); q.make();
+    $("f-qrcode").innerHTML = q.createSvgTag({ cellSize: 4, margin: 0, scalable: true });
+  }
+  function aviso(t) { const a = $("aviso"); a.textContent = t; a.classList.add("on"); clearTimeout(aviso.t); aviso.t = setTimeout(() => a.classList.remove("on"), 4200); }
+  const celular = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  function arCom(mv) {
+    if (mv.canActivateAR) { mv.activateAR(); return true; }
+    return false;
+  }
+  $("f-ar").onclick = () => {
+    if (arCom(mvF)) return;
+    if (celular) aviso("Este celular ou navegador não abriu a realidade aumentada. No Android, use o Chrome; no iPhone, o Safari.");
+    else { $("f-qr").classList.add("visivel"); desenharQR(); $("f-qr").scrollIntoView({ block: "nearest", behavior: "smooth" }); }
+  };
+  $("ar-abertura").onclick = () => {
+    const mv = $("mv-abertura");
+    if (arCom(mv)) return;
+    abrir("abraham-lincoln", 0);
+    if (!celular) { $("f-qr").classList.add("visivel"); desenharQR(); }
+    else aviso("Este celular ou navegador não abriu a realidade aumentada. No Android, use o Chrome; no iPhone, o Safari.");
+  };
+  mvF.addEventListener("ar-status", (e) => { if (e.detail.status === "failed") aviso("Não deu para abrir a câmera. Tente de novo apontando para uma mesa bem iluminada."); });
+
+  // link direto para um prato (#prato=id&t=tamanho), usado pelo QR code
+  const h = new URLSearchParams(location.hash.slice(1));
+  if (h.get("prato") && porId[h.get("prato")]) abrir(h.get("prato"), +h.get("t") || 0);
+})();
+</script>
+</body>
+</html>

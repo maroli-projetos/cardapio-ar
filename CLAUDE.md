@@ -27,7 +27,8 @@ e o construtor de hambúrguer por camadas.
 - `ferramentas/cloudflared.exe` (baixar de novo do site da Cloudflare se precisar)
 
 ## Site publicado (GitHub Pages, desde 08/12/2026)
-- https://maroli-projetos.github.io/cardapio-ar/lincoln/site/
+- Completo: https://maroli-projetos.github.io/cardapio-ar/lincoln/site/
+- Só os mais pedidos (`destaques.html`): https://maroli-projetos.github.io/cardapio-ar/lincoln/site/destaques.html
 - O repositório ficou PÚBLICO para o Pages funcionar de graça.
 - Todo push na branch `main` atualiza o site sozinho em ~2 minutos.
 
