@@ -26,8 +26,11 @@ e o construtor de hambúrguer por camadas.
 - `lincoln/fotos-3d/original-3dgs.glb` (155 MB)
 - `ferramentas/cloudflared.exe` (baixar de novo do site da Cloudflare se precisar)
 
+## Site publicado (GitHub Pages, desde 08/12/2026)
+- https://maroli-projetos.github.io/cardapio-ar/lincoln/site/
+- O repositório ficou PÚBLICO para o Pages funcionar de graça.
+- Todo push na branch `main` atualiza o site sozinho em ~2 minutos.
+
 ## Pendências (em 08/12/2026)
-- Publicar `lincoln/site` num endereço público com HTTPS (Vercel ou Netlify) —
-  a realidade aumentada só funciona no celular com HTTPS.
 - Testar a AR em Android e iPhone.
 - Confirmar com o restaurante as divergências em relação ao cardápio deles.
