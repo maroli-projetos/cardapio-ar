@@ -310,5 +310,17 @@
    "z": -0.0046,
    "y": 0.0529
   }
+ },
+ "lanche-kiri-video": {
+  "tipo": "lanche",
+  "diametro": 11.5,
+  "altura": 8.5,
+  "base": "tábua redonda Ø 23 cm",
+  "foto": true,
+  "alvo": {
+   "x": -0.0054,
+   "z": 0.0272,
+   "y": 0.0512
+  }
  }
 }
