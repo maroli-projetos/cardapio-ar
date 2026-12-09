@@ -37,7 +37,6 @@ e o construtor de hambúrguer por camadas.
 - Bebidas, cervejas, doces e molhos são clicáveis e têm foto (`lincoln/site/fotos/`, recortadas de prints do Anota AI).
 - O Anota AI bloqueia acesso automático (erro 403): fotos/preços novos só por print da usuária.
 - Camarão empanado (500 g e 1 kg com fritas) entrou só com foto, sem 3D. Salada Caesar em promoção: R$ 32.
-- Sucos Kapo ainda sem foto.
 
 ## Pendências (em 09/12/2026)
 - Testar a AR em Android e iPhone.
