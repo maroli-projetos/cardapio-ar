@@ -116,9 +116,12 @@ window.ITENS = [
     desc: "Batatinhas em formato de rostinho sorridente, douradas e crocantes por fora e macias por dentro." },
   { id: "batata-palito-infantil", cat: "kids", nome: "Batata palito infantil", sub: "250 g", preco: 19.90, modelo: "batata-palito-infantil-250",
     desc: "Porção infantil de batatas palito, douradas e crocantes por fora e macias por dentro." },
-  { id: "kapo-abacaxi", cat: "kids", nome: "Suco Kapo abacaxi", sub: "200 ml", preco: 6.00 },
-  { id: "kapo-uva", cat: "kids", nome: "Suco Kapo uva", sub: "200 ml", preco: 6.00 },
-  { id: "kapo-morango", cat: "kids", nome: "Suco Kapo morango", sub: "200 ml", preco: 6.00 },
+  { id: "kapo-abacaxi", cat: "kids", nome: "Suco Kapo abacaxi", sub: "200 ml", preco: 6.00, foto: "fotos/kapo-abacaxi.webp",
+    desc: "Suco Del Valle Kapo sabor abacaxi, caixinha de 200 ml." },
+  { id: "kapo-uva", cat: "kids", nome: "Suco Kapo uva", sub: "200 ml", preco: 6.00, foto: "fotos/kapo-uva.webp",
+    desc: "Suco Del Valle Kapo sabor uva, caixinha de 200 ml." },
+  { id: "kapo-morango", cat: "kids", nome: "Suco Kapo morango", sub: "200 ml", preco: 6.00, foto: "fotos/kapo-morango.webp",
+    desc: "Suco Del Valle Kapo sabor morango, caixinha de 200 ml." },
 
   // ---------- Adicionais ----------
   { id: "maionese-lincoln-50", cat: "adicionais", nome: "Maionese Lincoln", sub: "50 ml · verde artesanal, com ervas", preco: 3.00, obs: "Venda só junto com lanches ou porções.", foto: "fotos/maionese-lincoln-50.webp",
