@@ -24,9 +24,9 @@ window.MAIS_PEDIDOS = ["abraham-lincoln", "lincoln-classico", "abraham-lincoln-d
 
 window.ITENS = [
   // ---------- Hambúrgueres artesanais ----------
-  { id: "abraham-lincoln", cat: "hamburgueres", nome: "Abraham Lincoln", sub: "Bacon e cebola caramelizada", preco: 33.90, modelo: "lanche-foto", // feito a partir de fotos reais
+  { id: "abraham-lincoln", cat: "hamburgueres", nome: "Abraham Lincoln", sub: "Bacon e cebola caramelizada", preco: 33.90, modelo: "lanche-3dgs", // feito a partir de fotos reais
     desc: "Pão macio, hambúrguer artesanal bovino de 160 g, muçarela derretida, bacon crocante, cebola caramelizada, alface americana e tomate. Uma combinação suculenta, defumada e levemente adocicada." },
-  { id: "abraham-lincoln-duplo", cat: "hamburgueres", nome: "Abraham Lincoln Duplo", sub: "320 g de carne", preco: 46.90, modelo: "lanche-kiri", // feito a partir de fotos reais
+  { id: "abraham-lincoln-duplo", cat: "hamburgueres", nome: "Abraham Lincoln Duplo", sub: "320 g de carne", preco: 46.90, modelo: "lanche-3dgs", // feito a partir de fotos reais
     desc: "Pão macio, dois hambúrgueres artesanais bovinos de 160 g, totalizando 320 g de carne, muçarela derretida, bacon crocante, cebola caramelizada, alface americana e tomate. Um lanche generoso para quem está com muita fome." },
   { id: "james-garfield", cat: "hamburgueres", nome: "James Garfield", sub: "Frango crispy", preco: 39.90, modelo: "james-garfield",
     desc: "Pão brioche super macio, hambúrguer de frango crispy de 150 g, creme de cheddar, alface, tomate e cebola crispy." },
@@ -48,7 +48,7 @@ window.ITENS = [
     desc: "Pão brioche macio, hambúrguer artesanal de frango de 160 g, queijo muçarela derretido, fatias de bacon crocante, cebola-roxa e maionese de bacon." },
   { id: "joe-biden", cat: "hamburgueres", nome: "Joe Biden", sub: "Ovo, bacon e mostarda com mel", preco: 34.90, modelo: "joe-biden",
     desc: "Pão macio, hambúrguer artesanal bovino de 160 g, ovo chapeado, cheddar derretido, bacon crocante e molho de mostarda com mel." },
-  { id: "lincoln-classico", cat: "hamburgueres", nome: "Lincoln Clássico", sub: "Bacon e maionese defumada", preco: 34.90, modelo: "lanche-video", // feito a partir de fotos reais
+  { id: "lincoln-classico", cat: "hamburgueres", nome: "Lincoln Clássico", sub: "Bacon e maionese defumada", preco: 34.90, modelo: "lanche-3dgs", // feito a partir de fotos reais
     desc: "Pão macio, hambúrguer artesanal bovino de 160 g, bacon crocante e maionese defumada. Um clássico suculento, com sabor marcante e defumado." },
   { id: "lincoln-bbq", cat: "hamburgueres", nome: "Lincoln BBQ", sub: "Bacon e pepino agridoce", preco: 33.90, modelo: "lincoln-bbq",
     desc: "Pão macio, hambúrguer artesanal bovino de 160 g, muçarela derretida, bacon crocante, alface americana, pepino agridoce em fatias e molho BBQ." },
@@ -60,7 +60,7 @@ window.ITENS = [
     desc: "Pão macio, hambúrguer artesanal de frango de 160 g, muçarela derretida, cebola caramelizada, alface americana e tomate." },
   { id: "lincoln-american", cat: "hamburgueres", nome: "Lincoln American", sub: "Cheddar, alface e tomate", preco: 25.90, modelo: "lincoln-american",
     desc: "Pão macio, hambúrguer artesanal bovino de 160 g, cheddar derretido, alface americana e tomate. Uma opção clássica, suculenta e sem complicação." },
-  { id: "essencial", cat: "hamburgueres", nome: "Pão, Carne e Queijo", sub: "O essencial", preco: 23.90, modelo: "lanche-kiri-video", // feito a partir de fotos reais
+  { id: "essencial", cat: "hamburgueres", nome: "Pão, Carne e Queijo", sub: "O essencial", preco: 23.90, modelo: "lanche-3dgs", // feito a partir de fotos reais
     desc: "Pão macio, hambúrguer artesanal bovino de 160 g e cheddar derretido. O essencial bem-feito: pão, carne suculenta e queijo." },
 
   // ---------- Smash ----------
