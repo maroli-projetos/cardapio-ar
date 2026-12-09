@@ -141,6 +141,11 @@ a { color: inherit; }
 .ficha.aberta .caixa { transform: none; }
 .ficha .vista { position: relative; min-height: 420px; background: var(--stage); }
 .ficha model-viewer { position: absolute; inset: 0; width: 100%; height: 100%; --poster-color: transparent; --progress-bar-color: var(--accent); }
+.ficha #f-foto { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; padding: 28px; }
+.ficha [hidden] { display: none !important; }
+.lista li.clicavel { cursor: pointer; }
+.lista li.clicavel:hover .n { color: var(--accent); }
+.lista .mini { flex: none; width: 52px; height: 52px; border-radius: 12px; object-fit: contain; background: #fff; align-self: center; }
 .ficha .info { padding: 28px 26px 22px; display: flex; flex-direction: column; gap: 12px; overflow-y: auto; }
 .ficha h2 { font-size: clamp(32px, 4vw, 46px); margin: 0; }
 .ficha .sub { font-size: 22px; color: var(--sub); margin: -4px 0 0; }
@@ -268,7 +273,8 @@ a { color: inherit; }
         field-of-view="26deg" ar ar-modes="webxr scene-viewer quick-look" ar-scale="fixed" ar-placement="floor">
         <button slot="ar-button" hidden></button>
       </model-viewer>
-      <span class="dica-giro">Arraste para girar · pinça para aproximar</span>
+      <img id="f-foto" alt="" hidden>
+      <span class="dica-giro" id="f-dica">Arraste para girar · pinça para aproximar</span>
     </div>
     <div class="info">
       <span class="kicker" id="f-cat"></span>
@@ -349,7 +355,7 @@ a { color: inherit; }
     </article>`;
   }
   function linha(it) {
-    return `<li><span><span class="n">${esc(it.nome)}</span> <span class="s">${esc(it.sub || "")}</span>${it.obs ? `<span class="o">${esc(it.obs)}</span>` : ""}</span><span class="dots"></span><span class="preco"><small>R$</small>${fmt(it.preco)}</span></li>`;
+    return `<li class="clicavel" data-id="${it.id}" tabindex="0" role="button" aria-label="Ver ${esc(it.nome)}">${it.foto ? `<img class="mini" src="${esc(it.foto)}" alt="" loading="lazy">` : ""}<span><span class="n">${esc(it.nome)}</span> <span class="s">${esc(it.sub || "")}</span>${it.obs ? `<span class="o">${esc(it.obs)}</span>` : ""}</span><span class="dots"></span><span class="preco"><small>R$</small>${fmt(it.preco)}</span></li>`;
   }
   const textosCat = {
     hamburgueres: "Pão macio ou brioche e carne artesanal de 160 g. Cada lanche leva o nome de um presidente americano.",
@@ -389,6 +395,10 @@ a { color: inherit; }
     }
     if (e.target.closest(".foto, .ver")) abrir(it.id, +card.dataset.k || 0);
   });
+  // bebidas, doces e outros itens da lista também abrem a ficha
+  const abrirLinha = (e) => { const li = e.target.closest(".lista li.clicavel"); if (li) abrir(li.dataset.id, 0); };
+  $("secoes").addEventListener("click", abrirLinha);
+  $("secoes").addEventListener("keydown", (e) => { if ((e.key === "Enter" || e.key === " ") && e.target.closest(".lista li.clicavel")) { e.preventDefault(); abrirLinha(e); } });
 
   // categoria ativa no menu
   const links = [...document.querySelectorAll(".cats a")];
@@ -423,13 +433,16 @@ a { color: inherit; }
   let atual = null, k = 0, ultimoFoco = null;
   function mostrarVariante() {
     const v = varDe(atual, k);
+    const so = !v.modelo; // item sem 3D (bebidas, doces): mostra a foto
+    mvF.hidden = so; $("f-dica").hidden = so; $("f-ar").hidden = so; $("f-foto").hidden = !(so && atual.foto);
+    if (so) { $("f-foto").src = atual.foto || ""; $("f-foto").alt = atual.nome; $("f-qr").classList.remove("visivel"); }
     const lanche = (MED[v.modelo] || {}).tipo !== "porcao" && atual.cat !== "porcoes" && !/batata/.test(atual.id);
     mvF.setAttribute("camera-orbit", lanche ? "25deg 74deg auto" : "20deg 56deg auto");
-    if (mvF.getAttribute("src") !== `modelos/${v.modelo}.glb`) mvF.src = `modelos/${v.modelo}.glb`;
+    if (!so && mvF.getAttribute("src") !== `modelos/${v.modelo}.glb`) mvF.src = `modelos/${v.modelo}.glb`;
     mvF.alt = `${atual.nome} em 3D`;
     $("f-preco").innerHTML = `<small>R$</small>${fmt(v.preco)}`;
-    $("f-desc").textContent = v.desc || atual.desc;
-    $("f-med").innerHTML = blocoMedidas(v.modelo);
+    $("f-desc").textContent = v.desc || atual.desc || atual.obs || "";
+    $("f-med").innerHTML = so ? "" : blocoMedidas(v.modelo);
     $("f-tam").querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", +b.dataset.k === k));
     history.replaceState(null, "", `#prato=${atual.id}${atual.variantes ? "&t=" + k : ""}`);
     if ($("f-qr").classList.contains("visivel")) desenharQR();

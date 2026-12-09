@@ -1,5 +1,7 @@
 // Cardápio do Lincoln Bar e Cozinha (Filial Vieira), copiado do cardápio online em 06/12/2026.
 // Para mudar preço ou descrição, edite aqui. "modelo" é o arquivo em modelos/<modelo>.glb.
+// Todos os lanches usam por enquanto o mesmo modelo feito por foto (lanche-3dgs).
+// "foto" (bebidas e doces) é o endereço da foto do item; sem foto, aparece só o nome.
 window.LOJA = {
   nome: "Lincoln Bar e Cozinha",
   filial: "Filial Vieira",
@@ -24,55 +26,55 @@ window.MAIS_PEDIDOS = ["abraham-lincoln", "lincoln-classico", "abraham-lincoln-d
 
 window.ITENS = [
   // ---------- Hambúrgueres artesanais ----------
-  { id: "abraham-lincoln", cat: "hamburgueres", nome: "Abraham Lincoln", sub: "Bacon e cebola caramelizada", preco: 33.90, modelo: "lanche-3dgs", // feito a partir de fotos reais
+  { id: "abraham-lincoln", cat: "hamburgueres", nome: "Abraham Lincoln", sub: "Bacon e cebola caramelizada", preco: 33.90, modelo: "lanche-3dgs",
     desc: "Pão macio, hambúrguer artesanal bovino de 160 g, muçarela derretida, bacon crocante, cebola caramelizada, alface americana e tomate. Uma combinação suculenta, defumada e levemente adocicada." },
-  { id: "abraham-lincoln-duplo", cat: "hamburgueres", nome: "Abraham Lincoln Duplo", sub: "320 g de carne", preco: 46.90, modelo: "lanche-3dgs", // feito a partir de fotos reais
+  { id: "abraham-lincoln-duplo", cat: "hamburgueres", nome: "Abraham Lincoln Duplo", sub: "320 g de carne", preco: 46.90, modelo: "lanche-3dgs",
     desc: "Pão macio, dois hambúrgueres artesanais bovinos de 160 g, totalizando 320 g de carne, muçarela derretida, bacon crocante, cebola caramelizada, alface americana e tomate. Um lanche generoso para quem está com muita fome." },
-  { id: "james-garfield", cat: "hamburgueres", nome: "James Garfield", sub: "Frango crispy", preco: 39.90, modelo: "james-garfield",
+  { id: "james-garfield", cat: "hamburgueres", nome: "James Garfield", sub: "Frango crispy", preco: 39.90, modelo: "lanche-3dgs",
     desc: "Pão brioche super macio, hambúrguer de frango crispy de 150 g, creme de cheddar, alface, tomate e cebola crispy." },
-  { id: "thomas-jefferson", cat: "hamburgueres", nome: "Thomas Jefferson", sub: "Muçarela crispy", preco: 40.90, modelo: "thomas-jefferson",
+  { id: "thomas-jefferson", cat: "hamburgueres", nome: "Thomas Jefferson", sub: "Muçarela crispy", preco: 40.90, modelo: "lanche-3dgs",
     desc: "Pão brioche, hambúrguer artesanal bovino de 160 g e muçarela crispy empanada de 100 g, dourada por fora e cremosa por dentro." },
-  { id: "richard-nixon", cat: "hamburgueres", nome: "Richard Nixon", sub: "Hambúrguer de cordeiro", preco: 34.90, modelo: "richard-nixon",
+  { id: "richard-nixon", cat: "hamburgueres", nome: "Richard Nixon", sub: "Hambúrguer de cordeiro", preco: 34.90, modelo: "lanche-3dgs",
     desc: "Pão macio, hambúrguer artesanal de cordeiro de 160 g, muçarela derretida, alface americana, tomate, cebola chapeada e molho da casa." },
-  { id: "lincoln-gold", cat: "hamburgueres", nome: "Lincoln Gold", sub: "Gorgonzola e bacon caramelizado", preco: 37.90, modelo: "lincoln-gold",
+  { id: "lincoln-gold", cat: "hamburgueres", nome: "Lincoln Gold", sub: "Gorgonzola e bacon caramelizado", preco: 37.90, modelo: "lanche-3dgs",
     desc: "Pão macio, hambúrguer artesanal de costela de 160 g, queijo gorgonzola, bacon caramelizado, cebola crocante, alface e tomate. Uma combinação intensa, crocante e marcante." },
-  { id: "john-adams", cat: "hamburgueres", nome: "John Adams", sub: "Vegetariano", preco: 35.90, modelo: "john-adams", tags: ["vegetariano"],
+  { id: "john-adams", cat: "hamburgueres", nome: "John Adams", sub: "Vegetariano", preco: 35.90, modelo: "lanche-3dgs", tags: ["vegetariano"],
     desc: "Pão macio, hambúrguer vegetariano de proteína de soja de 140 g, cheddar derretido, alface americana e complementos da casa." },
-  { id: "john-kennedy", cat: "hamburgueres", nome: "John Kennedy", sub: "Duplo bacon e muçarela", preco: 35.90, modelo: "john-kennedy",
+  { id: "john-kennedy", cat: "hamburgueres", nome: "John Kennedy", sub: "Duplo bacon e muçarela", preco: 35.90, modelo: "lanche-3dgs",
     desc: "Pão macio, hambúrguer artesanal bovino de 160 g, muçarela em dobro e bacon crocante em dobro. Uma combinação generosa, cremosa e cheia de sabor." },
-  { id: "barack-obama", cat: "hamburgueres", nome: "Barack Obama", sub: "Linguiça Blumenau, bacon e cebola caramelizada", preco: 34.90, modelo: "barack-obama",
+  { id: "barack-obama", cat: "hamburgueres", nome: "Barack Obama", sub: "Linguiça Blumenau, bacon e cebola caramelizada", preco: 34.90, modelo: "lanche-3dgs",
     desc: "Pão macio, hambúrguer artesanal bovino de 160 g, linguiça Blumenau, bacon crocante e cebola caramelizada. Uma combinação marcante, com sabores defumados e levemente adocicados." },
-  { id: "franklin-roosevelt", cat: "hamburgueres", nome: "Franklin Roosevelt", sub: "Bacon e geleia de pimenta", preco: 34.90, modelo: "lanche-3dgs", // feito a partir de fotos reais
+  { id: "franklin-roosevelt", cat: "hamburgueres", nome: "Franklin Roosevelt", sub: "Bacon e geleia de pimenta", preco: 34.90, modelo: "lanche-3dgs",
     desc: "Pão macio, hambúrguer artesanal bovino de 160 g, cheddar derretido, bacon crocante, rúcula, cebola crispy e geleia de pimenta. Uma combinação equilibrada entre o defumado, o crocante e o agridoce." },
-  { id: "chicken-bacon", cat: "hamburgueres", nome: "Chicken Bacon", sub: "Frango, muçarela e maionese de bacon", preco: 34.90, modelo: "chicken-bacon",
+  { id: "chicken-bacon", cat: "hamburgueres", nome: "Chicken Bacon", sub: "Frango, muçarela e maionese de bacon", preco: 34.90, modelo: "lanche-3dgs",
     desc: "Pão brioche macio, hambúrguer artesanal de frango de 160 g, queijo muçarela derretido, fatias de bacon crocante, cebola-roxa e maionese de bacon." },
-  { id: "joe-biden", cat: "hamburgueres", nome: "Joe Biden", sub: "Ovo, bacon e mostarda com mel", preco: 34.90, modelo: "joe-biden",
+  { id: "joe-biden", cat: "hamburgueres", nome: "Joe Biden", sub: "Ovo, bacon e mostarda com mel", preco: 34.90, modelo: "lanche-3dgs",
     desc: "Pão macio, hambúrguer artesanal bovino de 160 g, ovo chapeado, cheddar derretido, bacon crocante e molho de mostarda com mel." },
-  { id: "lincoln-classico", cat: "hamburgueres", nome: "Lincoln Clássico", sub: "Bacon e maionese defumada", preco: 34.90, modelo: "lanche-3dgs", // feito a partir de fotos reais
+  { id: "lincoln-classico", cat: "hamburgueres", nome: "Lincoln Clássico", sub: "Bacon e maionese defumada", preco: 34.90, modelo: "lanche-3dgs",
     desc: "Pão macio, hambúrguer artesanal bovino de 160 g, bacon crocante e maionese defumada. Um clássico suculento, com sabor marcante e defumado." },
-  { id: "lincoln-bbq", cat: "hamburgueres", nome: "Lincoln BBQ", sub: "Bacon e pepino agridoce", preco: 33.90, modelo: "lincoln-bbq",
+  { id: "lincoln-bbq", cat: "hamburgueres", nome: "Lincoln BBQ", sub: "Bacon e pepino agridoce", preco: 33.90, modelo: "lanche-3dgs",
     desc: "Pão macio, hambúrguer artesanal bovino de 160 g, muçarela derretida, bacon crocante, alface americana, pepino agridoce em fatias e molho BBQ." },
-  { id: "donald-trump", cat: "hamburgueres", nome: "Donald Trump", sub: "Cheddar, anéis de cebola e BBQ", preco: 33.90, modelo: "donald-trump",
+  { id: "donald-trump", cat: "hamburgueres", nome: "Donald Trump", sub: "Cheddar, anéis de cebola e BBQ", preco: 33.90, modelo: "lanche-3dgs",
     desc: "Pão macio, hambúrguer artesanal bovino de 160 g, cheddar cremoso, anéis de cebola crocantes e molho BBQ. Uma combinação encorpada, crocante e defumada." },
-  { id: "george-washington", cat: "hamburgueres", nome: "George Washington", sub: "Cheddar e farofa de bacon", preco: 33.90, modelo: "george-washington",
+  { id: "george-washington", cat: "hamburgueres", nome: "George Washington", sub: "Cheddar e farofa de bacon", preco: 33.90, modelo: "lanche-3dgs",
     desc: "Hambúrguer artesanal bovino com cheddar e farofa de bacon." },
-  { id: "bill-clinton", cat: "hamburgueres", nome: "Bill Clinton", sub: "Frango e cebola caramelizada", preco: 29.90, modelo: "bill-clinton",
+  { id: "bill-clinton", cat: "hamburgueres", nome: "Bill Clinton", sub: "Frango e cebola caramelizada", preco: 29.90, modelo: "lanche-3dgs",
     desc: "Pão macio, hambúrguer artesanal de frango de 160 g, muçarela derretida, cebola caramelizada, alface americana e tomate." },
-  { id: "lincoln-american", cat: "hamburgueres", nome: "Lincoln American", sub: "Cheddar, alface e tomate", preco: 25.90, modelo: "lincoln-american",
+  { id: "lincoln-american", cat: "hamburgueres", nome: "Lincoln American", sub: "Cheddar, alface e tomate", preco: 25.90, modelo: "lanche-3dgs",
     desc: "Pão macio, hambúrguer artesanal bovino de 160 g, cheddar derretido, alface americana e tomate. Uma opção clássica, suculenta e sem complicação." },
-  { id: "essencial", cat: "hamburgueres", nome: "Pão, Carne e Queijo", sub: "O essencial", preco: 23.90, modelo: "lanche-3dgs", // feito a partir de fotos reais
+  { id: "essencial", cat: "hamburgueres", nome: "Pão, Carne e Queijo", sub: "O essencial", preco: 23.90, modelo: "lanche-3dgs",
     desc: "Pão macio, hambúrguer artesanal bovino de 160 g e cheddar derretido. O essencial bem-feito: pão, carne suculenta e queijo." },
 
   // ---------- Smash ----------
   { id: "smash", cat: "smash", nome: "Smash", sub: "Cheddar e maionese Lincoln",
     desc: "Pão macio, hambúrguer(es) bovino(s) de 100 g cada, preparados na chapa com manteiga, cheddar derretido e maionese Lincoln.",
-    variantes: [ { rotulo: "Single · 1 carne", preco: 23.00, modelo: "smash-single" }, { rotulo: "Double · 2 carnes", preco: 29.00, modelo: "smash-double" }, { rotulo: "Triplo · 3 carnes", preco: 35.00, modelo: "smash-triplo" } ] },
+    variantes: [ { rotulo: "Single · 1 carne", preco: 23.00, modelo: "lanche-3dgs" }, { rotulo: "Double · 2 carnes", preco: 29.00, modelo: "lanche-3dgs" }, { rotulo: "Triplo · 3 carnes", preco: 35.00, modelo: "lanche-3dgs" } ] },
   { id: "smash-salada", cat: "smash", nome: "Smash Salada", sub: "Com alface, tomate e cebola roxa",
     desc: "Pão macio, hambúrguer(es) bovino(s) de 100 g cada, preparados na chapa com manteiga, cheddar derretido, alface americana, tomate, cebola roxa e maionese Lincoln.",
-    variantes: [ { rotulo: "Single · 1 carne", preco: 23.00, modelo: "smash-salada-single" }, { rotulo: "Double · 2 carnes", preco: 29.00, modelo: "smash-salada-double" }, { rotulo: "Triplo · 3 carnes", preco: 35.00, modelo: "smash-salada-triplo" } ] },
+    variantes: [ { rotulo: "Single · 1 carne", preco: 23.00, modelo: "lanche-3dgs" }, { rotulo: "Double · 2 carnes", preco: 29.00, modelo: "lanche-3dgs" }, { rotulo: "Triplo · 3 carnes", preco: 35.00, modelo: "lanche-3dgs" } ] },
   { id: "smash-american", cat: "smash", nome: "Smash American", sub: "Com bacon e ovo chapeado",
     desc: "Pão macio, hambúrguer(es) bovino(s) de 100 g cada, preparados na chapa com manteiga, bacon crocante, ovo chapeado, cheddar derretido e maionese Lincoln.",
-    variantes: [ { rotulo: "Single · 1 carne", preco: 26.00, modelo: "smash-american-single" }, { rotulo: "Double · 2 carnes", preco: 32.00, modelo: "smash-american-double" }, { rotulo: "Triplo · 3 carnes", preco: 38.00, modelo: "smash-american-triplo" } ] },
+    variantes: [ { rotulo: "Single · 1 carne", preco: 26.00, modelo: "lanche-3dgs" }, { rotulo: "Double · 2 carnes", preco: 32.00, modelo: "lanche-3dgs" }, { rotulo: "Triplo · 3 carnes", preco: 38.00, modelo: "lanche-3dgs" } ] },
 
   // ---------- Porções ----------
   { id: "salada-caesar", cat: "porcoes", nome: "Salada com molho Caesar", sub: "Novidade", preco: 37.00, modelo: "salada-caesar", tags: ["novo"],
