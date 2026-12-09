@@ -77,7 +77,7 @@ window.ITENS = [
     variantes: [ { rotulo: "Single · 1 carne", preco: 26.00, modelo: "lanche-3dgs" }, { rotulo: "Double · 2 carnes", preco: 32.00, modelo: "lanche-3dgs" }, { rotulo: "Triplo · 3 carnes", preco: 38.00, modelo: "lanche-3dgs" } ] },
 
   // ---------- Porções ----------
-  { id: "salada-caesar", cat: "porcoes", nome: "Salada com molho Caesar", sub: "Novidade", preco: 37.00, modelo: "salada-caesar", tags: ["novo"],
+  { id: "salada-caesar", cat: "porcoes", nome: "Salada com molho Caesar", sub: "Novidade · de R$ 37,00 por R$ 32,00", preco: 32.00, modelo: "salada-caesar", tags: ["novo"],
     desc: "Mix de folhas frescas, cenoura ralada, cebola roxa fina, peito de frango macio grelhado, torrada crocante e molho caesar cremoso, em uma combinação leve, fresca e cheia de textura." },
   { id: "fritas-cheddar-bacon", cat: "porcoes", nome: "Fritas com cheddar e bacon", sub: "Batata palito",
     desc: "Batatas fritas palito crocantes, cobertas com cheddar cremoso e bacon crocante. No delivery, o creme de cheddar vai separado: aqueça em banho-maria ou por 3 minutos no micro-ondas e misture.",
@@ -99,6 +99,10 @@ window.ITENS = [
   { id: "tilapia", cat: "porcoes", nome: "Iscas de tilápia", sub: "Empanadas e crocantes",
     desc: "Iscas de tilápia empanadas e fritas até ficarem douradas e crocantes, com maionese Lincoln. Porção pesada antes do preparo.",
     variantes: [ { rotulo: "500 g", preco: 55.00, modelo: "tilapia-500" }, { rotulo: "1 kg com fritas", preco: 70.00, modelo: "tilapia-fritas-1kg", desc: "500 g de iscas de tilápia empanadas e 500 g de batatas fritas, acompanhadas de maionese Lincoln. Ideal para compartilhar. Porções pesadas antes do preparo." } ] },
+  { id: "camarao-500", cat: "porcoes", nome: "Camarão empanado", sub: "500 g", preco: 65.00, foto: "fotos/camarao-500.webp",
+    desc: "500 g de camarões selecionados, empanados e fritos até ficarem dourados e crocantes. Acompanha molho da casa. Porção pesada antes do preparo." },
+  { id: "camarao-fritas-1kg", cat: "porcoes", nome: "Camarão empanado com fritas", sub: "1 kg", preco: 80.00, foto: "fotos/camarao-fritas-1kg.webp",
+    desc: "500 g de camarão empanado e 500 g de batatas fritas, acompanhados de molho da casa. Ideal para compartilhar. Porções pesadas antes do preparo." },
   { id: "frango-passarinho", cat: "porcoes", nome: "Frango a passarinho", sub: "1 kg", preco: 40.00, modelo: "frango-passarinho-1kg",
     desc: "Pedaços de frango bem temperados, fritos até ficarem dourados, crocantes e suculentos. Pesado antes da fritura." },
   { id: "panceta", cat: "porcoes", nome: "Panceta suína", sub: "500 g", preco: 30.00, modelo: "panceta-500",

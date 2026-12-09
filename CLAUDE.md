@@ -1,7 +1,7 @@
 # Cardápio AR — instruções para o Claude
 
 Cardápios digitais com os pratos em 3D, em tamanho real, com realidade aumentada
-(model-viewer). Repositório: `maroli-projetos/cardapio-ar` (privado).
+(model-viewer). Repositório: `maroli-projetos/cardapio-ar` (público, por causa do GitHub Pages).
 
 ## Como falar com a usuária
 - Sempre em português, respostas CURTAS e diretas.
@@ -32,6 +32,13 @@ e o construtor de hambúrguer por camadas.
 - O repositório ficou PÚBLICO para o Pages funcionar de graça.
 - Todo push na branch `main` atualiza o site sozinho em ~2 minutos.
 
-## Pendências (em 08/12/2026)
+## Estado do cardápio (09/12/2026)
+- Todos os hambúrgueres e smash usam o mesmo modelo feito por foto: `lanche-3dgs` (o do Franklin Roosevelt).
+- Bebidas, cervejas, doces e molhos são clicáveis e têm foto (`lincoln/site/fotos/`, recortadas de prints do Anota AI).
+- O Anota AI bloqueia acesso automático (erro 403): fotos/preços novos só por print da usuária.
+- Camarão empanado (500 g e 1 kg com fritas) entrou só com foto, sem 3D. Salada Caesar em promoção: R$ 32.
+- Sucos Kapo ainda sem foto.
+
+## Pendências (em 09/12/2026)
 - Testar a AR em Android e iPhone.
 - Confirmar com o restaurante as divergências em relação ao cardápio deles.
