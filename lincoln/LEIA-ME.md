@@ -39,7 +39,8 @@ Feito na mesma linha do projeto RAIZ (`..\raiz-original`).
 5. `node fotos-3d\centro.mjs <id>` — marca onde está o lanche, para a capa sair enquadrada igual às outras.
 6. Com o servidor ligado, abra http://localhost:8766/capas.html?m=<id> e espere "pronto 1".
 7. Em `site\dados.js`, troque o `modelo:` do item para `<id>`.
-8. `node fotos-3d\para-ar.mjs site\modelos\<id>.glb site\modelos\<id>.glb` — **obrigatório**: sem isso o iPhone abre a câmera com a mesa vazia (ele ignora o material "unlit" dos modelos por foto).
+8. `node fotos-3d\para-ar.mjs site\modelos\<id>.glb site\modelos\<id>.glb` — **obrigatório**: sem isso o iPhone abre a câmera com a mesa vazia (ele ignora material "unlit" e malha sem normais).
+9. Gerar também o `site\modelos\<id>.usdz` (arquivo do iPhone) com o USDZExporter do three.js, a partir do .glb com a foto como cor base, e pôr o `<id>` na lista `COM_USDZ` do `index.html` e do `destaques.html`. Depois aumente `VER` nesses arquivos.
 
 ## Para a realidade aumentada funcionar no celular
 

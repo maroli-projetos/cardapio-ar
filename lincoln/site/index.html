@@ -227,7 +227,7 @@ a { color: inherit; }
       </div>
     </div>
     <div class="palco">
-      <model-viewer id="mv-abertura" src="modelos/lanche-3dgs.glb" alt="Hambúrguer Abraham Lincoln em 3D" camera-controls touch-action="pan-y" auto-rotate auto-rotate-delay="0" rotation-per-second="18deg"
+      <model-viewer id="mv-abertura" src="modelos/lanche-3dgs.glb?v=3" ios-src="modelos/lanche-3dgs.usdz?v=3" alt="Hambúrguer Abraham Lincoln em 3D" camera-controls touch-action="pan-y" auto-rotate auto-rotate-delay="0" rotation-per-second="18deg"
         environment-image="neutral" exposure="1.05" shadow-intensity="1.1" shadow-softness="0.9" camera-orbit="25deg 70deg 0.82m" max-camera-orbit="auto 86deg auto" camera-target="0m 0.05m 0m" field-of-view="26deg" interaction-prompt="none"
         ar ar-modes="scene-viewer webxr quick-look" ar-scale="fixed" ar-placement="floor" disable-zoom>
         <button slot="ar-button" hidden></button>
@@ -313,6 +313,8 @@ a { color: inherit; }
   const fmt = (v) => v.toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
   const cm = (v) => v.toLocaleString("pt-BR", { maximumFractionDigits: 1 }) + " cm";
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const VER = 3; // aumente quando trocar um modelo, para o celular não usar o arquivo antigo
+  const COM_USDZ = ["lanche-3dgs"];
   const tem3d = (it) => !!(it.modelo || it.variantes);
   const varDe = (it, k) => it.variantes ? it.variantes[k || 0] : { preco: it.preco, modelo: it.modelo };
 
@@ -437,7 +439,11 @@ a { color: inherit; }
     if (so) { $("f-foto").src = atual.foto || ""; $("f-foto").alt = atual.nome; $("f-qr").classList.remove("visivel"); }
     const lanche = (MED[v.modelo] || {}).tipo !== "porcao" && atual.cat !== "porcoes" && !/batata/.test(atual.id);
     mvF.setAttribute("camera-orbit", lanche ? "25deg 74deg auto" : "20deg 56deg auto");
-    if (!so && mvF.getAttribute("src") !== `modelos/${v.modelo}.glb`) mvF.src = `modelos/${v.modelo}.glb`;
+    if (!so && mvF.getAttribute("src") !== `modelos/${v.modelo}.glb?v=${VER}`) {
+      // modelos feitos por foto têm um arquivo pronto para o iPhone (.usdz), feito por fotos-3d/para-ar.mjs
+      if (COM_USDZ.includes(v.modelo)) mvF.setAttribute("ios-src", `modelos/${v.modelo}.usdz?v=${VER}`); else mvF.removeAttribute("ios-src");
+      mvF.src = `modelos/${v.modelo}.glb?v=${VER}`;
+    }
     mvF.alt = `${atual.nome} em 3D`;
     $("f-preco").innerHTML = `<small>R$</small>${fmt(v.preco)}`;
     $("f-desc").textContent = v.desc || atual.desc || atual.obs || "";
