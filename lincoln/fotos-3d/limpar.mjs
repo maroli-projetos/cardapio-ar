@@ -1,13 +1,14 @@
 // Limpa um modelo de fotogrametria (Polycam):
 //   tira a mesa embaixo, tira pedaços soltos, põe no chão e no centro,
 //   acerta a escala pelo diâmetro do pão e calcula normais suaves (fica menos "facetado").
-// Uso: node limpar.mjs <entrada.glb> <saida.glb> [diametroPaoCm=11.5] [lateral]
+// Uso: node limpar.mjs <entrada.glb> <saida.glb> [diametroPaoCm=11.5] [lateral] [virar]
 //   lateral = troca a lateral de baixo da tábua por madeira lisa (quando ela vem manchada com a cor da mesa)
+//   virar   = força desvirar o modelo (normalmente ele já percebe sozinho quando o KIRI exporta de cabeça para baixo)
 import { ler, escrever } from './glb.mjs';
 import { fazerTampa } from './tampa.mjs';
 
-const [, , ent, sai, paoCm = '11.5', modo = ''] = process.argv;
-const trocarLateral = modo === 'lateral';
+const [, , ent, sai, paoCm = '11.5', ...modos] = process.argv;
+const trocarLateral = modos.includes('lateral');
 const m = ler(ent);
 const P = m.pos, nv = P.length / 3;
 let I = m.idx;
@@ -39,6 +40,21 @@ let I = m.idx;
       P[i * 3 + 1] = y * c + cy * sn;
       P[i * 3 + 2] = z * c + cz * sn + kz * kv * (1 - c);
     }
+  }
+}
+
+// 0a) desvira: a mesa (camada plana mais cheia) tem que ficar embaixo; se ela estiver na metade de cima,
+//     o modelo veio de cabeça para baixo — gira 180° em torno do eixo X
+{
+  let y0 = Infinity, y1 = -Infinity;
+  for (let i = 0; i < nv; i++) { y0 = Math.min(y0, P[i * 3 + 1]); y1 = Math.max(y1, P[i * 3 + 1]); }
+  const passo = (y1 - y0) / 200, h = new Map();
+  for (let i = 0; i < nv; i++) { const k = Math.floor((P[i * 3 + 1] - y0) / passo); h.set(k, (h.get(k) || 0) + 1); }
+  const [kMax] = [...h.entries()].sort((a, b) => b[1] - a[1])[0];
+  const deCabeca = modos.includes('virar') || kMax > 100;
+  if (deCabeca) {
+    for (let i = 0; i < nv; i++) { P[i * 3 + 1] = -P[i * 3 + 1]; P[i * 3 + 2] = -P[i * 3 + 2]; }
+    console.log('modelo estava de cabeça para baixo — desvirado');
   }
 }
 
