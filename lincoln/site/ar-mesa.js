@@ -108,7 +108,7 @@ async function iniciar(pedido, modeloP) {
     const giro = new THREE.Group(); giro.add(m); giro.name = "giro";
     grupo.add(giro, sombra(Math.max(tam.x, tam.z) / 2));
     pronto = true;
-    dica.textContent = "Aponte para a mesa e mova o celular devagar";
+    dica.textContent = "Aponte para a mesa e mova o celular devagar · para girar, use dois dedos";
   }).catch(() => { dica.textContent = "Não deu para carregar o lanche. Verifique a internet."; });
 
   const ref = renderer.xr.getReferenceSpace();
