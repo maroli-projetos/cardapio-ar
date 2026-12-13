@@ -232,7 +232,7 @@ a { color: inherit; }
       </div>
     </div>
     <div class="palco">
-      <model-viewer id="mv-abertura" src="modelos/foto-08.glb?v=5" ios-src="modelos/foto-08.usdz?v=5" alt="Hambúrguer Abraham Lincoln em 3D" camera-controls touch-action="none" auto-rotate auto-rotate-delay="0" rotation-per-second="18deg"
+      <model-viewer id="mv-abertura" src="modelos/mini/foto-08.glb?v=6" data-completo="modelos/foto-08.glb?v=6" ios-src="modelos/foto-08.usdz?v=6" alt="Hambúrguer Abraham Lincoln em 3D" camera-controls touch-action="none" auto-rotate auto-rotate-delay="0" rotation-per-second="18deg"
         environment-image="neutral" exposure="1.05" shadow-intensity="1.1" shadow-softness="0.9" camera-orbit="25deg 70deg 0.82m" max-camera-orbit="auto 86deg auto" camera-target="0m 0.05m 0m" field-of-view="26deg" interaction-prompt="none"
         ar ar-modes="scene-viewer webxr quick-look" ar-scale="fixed" ar-placement="floor">
         <button slot="ar-button" hidden></button>
@@ -317,7 +317,7 @@ a { color: inherit; }
   const fmt = (v) => v.toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
   const cm = (v) => v.toLocaleString("pt-BR", { maximumFractionDigits: 1 }) + " cm";
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-  const VER = 5; // aumente quando trocar um modelo, para o celular não usar o arquivo antigo
+  const VER = 6; // aumente quando trocar um modelo, para o celular não usar o arquivo antigo
   const COM_USDZ = { includes: (m) => /^foto-|^lanche-3dgs$/.test(m) }; // modelos feitos por foto têm .usdz (fotos-3d/usdz.mjs)
   const tem3d = (it) => !!(it.modelo || it.variantes);
   const capa = (m) => `capas/${m}.webp`;
@@ -516,11 +516,13 @@ a { color: inherit; }
   function arCom(mv) {
     // Android com WebXR: realidade aumentada própria (gira com um dedo); senão, o visualizador do celular
     const xr = window.AR_MESA;
-    if (xr && xr.ok && mv.src) {
+    // a abertura mostra a versão leve; na mesa vai sempre o modelo completo
+    const completo = mv.dataset.completo || mv.src;
+    if (xr && xr.ok && completo) {
       xr.falhou = () => aviso("Não deu para abrir a câmera. Tente de novo apontando para uma mesa bem iluminada.");
-      xr.abrir(mv.src); return true;
+      xr.abrir(completo); return true;
     }
-    if (mv.canActivateAR) { mv.activateAR(); return true; }
+    if (mv.canActivateAR) { if (mv.dataset.completo && mv.src !== completo) mv.src = completo; mv.activateAR(); return true; }
     return false;
   }
   $("f-ar").onclick = () => {
