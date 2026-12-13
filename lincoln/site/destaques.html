@@ -232,7 +232,7 @@ a { color: inherit; }
       </div>
     </div>
     <div class="palco">
-      <model-viewer id="mv-abertura" src="modelos/mini/foto-08.glb?v=6" data-completo="modelos/foto-08.glb?v=6" ios-src="modelos/foto-08.usdz?v=6" alt="Hambúrguer Abraham Lincoln em 3D" camera-controls touch-action="none" auto-rotate auto-rotate-delay="0" rotation-per-second="18deg"
+      <model-viewer id="mv-abertura" src="modelos/mini/foto-08.glb?v=7" data-completo="modelos/foto-08.glb?v=7" ios-src="modelos/foto-08.usdz?v=7" alt="Hambúrguer Abraham Lincoln em 3D" camera-controls touch-action="none" auto-rotate auto-rotate-delay="0" rotation-per-second="18deg"
         environment-image="neutral" exposure="1.05" shadow-intensity="1.1" shadow-softness="0.9" camera-orbit="25deg 70deg 0.82m" max-camera-orbit="auto 86deg auto" camera-target="0m 0.05m 0m" field-of-view="26deg" interaction-prompt="none"
         ar ar-modes="scene-viewer webxr quick-look" ar-scale="fixed" ar-placement="floor">
         <button slot="ar-button" hidden></button>
@@ -317,7 +317,7 @@ a { color: inherit; }
   const fmt = (v) => v.toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
   const cm = (v) => v.toLocaleString("pt-BR", { maximumFractionDigits: 1 }) + " cm";
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-  const VER = 6; // aumente quando trocar um modelo, para o celular não usar o arquivo antigo
+  const VER = 7; // aumente quando trocar um modelo, para o celular não usar o arquivo antigo
   const COM_USDZ = { includes: (m) => /^foto-|^lanche-3dgs$/.test(m) }; // modelos feitos por foto têm .usdz (fotos-3d/usdz.mjs)
   const tem3d = (it) => !!(it.modelo || it.variantes);
   const capa = (m) => `capas/${m}.webp`;
@@ -348,7 +348,7 @@ a { color: inherit; }
     const tam = it.variantes ? `<div class="tamanhos" role="group" aria-label="Tamanho de ${esc(it.nome)}">${it.variantes.map((x, k) => `<button type="button" data-k="${k}" aria-pressed="${k === 0}">${esc(x.rotulo)}</button>`).join("")}</div>` : "";
     return `<article class="card" data-id="${it.id}" data-k="0">
       ${/^foto-/.test(v.modelo) ? `<div class="foto foto3d" role="button" tabindex="0" aria-label="Abrir ${esc(it.nome)} em 3D">
-        <model-viewer src="modelos/mini/${v.modelo}.glb?v=${VER}" poster="capas/${v.modelo}.webp" alt="${esc(it.nome)} em 3D" loading="lazy" reveal="auto"
+        <model-viewer src="modelos/mini/${v.modelo}.glb?v=${VER}" poster="capas/${v.modelo}.webp?v=${VER}" alt="${esc(it.nome)} em 3D" loading="lazy" reveal="auto"
           camera-controls touch-action="pan-y" disable-zoom disable-pan disable-tap interaction-prompt="none" auto-rotate auto-rotate-delay="1200" rotation-per-second="28deg"
           camera-orbit="28deg 70deg 78%" max-camera-orbit="auto 86deg auto" field-of-view="24deg" environment-image="neutral" tone-mapping="neutral" exposure="1.05" shadow-intensity="1" shadow-softness="0.9"></model-viewer>
         <span class="tag3d">${ICO3D} 3D · tamanho real</span><span class="gire">${ICOGIRO} Gire com o dedo</span>${extra}

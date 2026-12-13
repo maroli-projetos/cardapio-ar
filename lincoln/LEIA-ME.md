@@ -42,6 +42,17 @@ Feito na mesma linha do projeto RAIZ (`..\raiz-original`).
 8. `node fotos-3d\para-ar.mjs site\modelos\<id>.glb site\modelos\<id>.glb` — **obrigatório**: sem isso o iPhone abre a câmera com a mesa vazia (ele ignora material "unlit" e malha sem normais).
 9. Gerar também o `site\modelos\<id>.usdz` (arquivo do iPhone) com o USDZExporter do three.js, a partir do .glb com a foto como cor base, e pôr o `<id>` na lista `COM_USDZ` do `index.html` e do `destaques.html`. Depois aumente `VER` nesses arquivos.
 
+## Tamanho real dos hambúrgueres (pão de cima = 11,5 cm)
+
+Todo hambúrguer tem o pão de cima com **11,5 cm** de um lado ao outro, na parte mais larga; o resto (altura, tábua) acompanha na mesma proporção.
+Depois de limpar um modelo novo, confira e acerte:
+
+1. `node fotos-3d\medir-pao.mjs site\modelos\<id>.glb <x> <z>` (x e z = `alvo` do medidas.json) — mostra o diâmetro do pão em cm.
+2. Se não der 11,5: `node fotos-3d\escalar.mjs site\modelos\<id>.glb site\modelos\<id>.glb <11,5 ÷ medida>` (use ponto: ex. 0.925).
+3. Refaça a versão leve (`mini.mjs`), a do iPhone (`usdz.mjs`), atualize altura/tábua/alvo no medidas.json, refaça a capa e aumente `VER`.
+
+Em 13/12/2026 os 9 hambúrgueres foram acertados assim (fatores em `fotos-3d\escalas-pao.txt`).
+
 ## Para a realidade aumentada funcionar no celular
 
 O site precisa estar num endereço público com HTTPS (Vercel, Netlify ou outro).
