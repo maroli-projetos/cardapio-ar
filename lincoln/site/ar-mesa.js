@@ -1,6 +1,7 @@
 // Realidade aumentada própria para Android (WebXR no Chrome), no lugar do app do Google:
 //   - o lanche aparece sozinho na mesa, em tamanho real, assim que o celular acha a superfície;
-//   - UM dedo arrastando para o lado gira o lanche (rápido e leve);
+//   - DOIS dedos girando (como uma tampa) giram o lanche; um dedo arrastando também gira;
+//   - o tamanho é sempre o real (não dá para aumentar nem diminuir);
 //   - dá para andar em volta da mesa (o celular mantém o lanche parado no lugar);
 //   - "Mudar de lugar" mostra o alvo de novo e um toque coloca o lanche ali.
 // No iPhone (sem WebXR) e em Androids sem suporte, o site continua abrindo o visualizador do próprio celular.
@@ -114,15 +115,24 @@ async function iniciar(pedido, modeloP) {
   const viewer = await s.requestReferenceSpace("viewer");
   const fonte = await s.requestHitTestSource({ space: viewer });
 
-  // ---------- um dedo gira ----------
-  let xAnt = null, moveu = 0;
-  ui.ontouchstart = (e) => { if (e.target.closest("button")) return; xAnt = e.touches[0].clientX; moveu = 0; };
+  // ---------- dois dedos giram (um dedo arrastando também) ----------
+  let xAnt = null, moveu = 0, angAnt = null;
+  const angulo = (e) => Math.atan2(e.touches[1].clientY - e.touches[0].clientY, e.touches[1].clientX - e.touches[0].clientX);
+  ui.ontouchstart = (e) => {
+    if (e.target.closest("button")) return;
+    if (e.touches.length >= 2) { angAnt = angulo(e); xAnt = null; moveu = 99; return; }
+    xAnt = e.touches[0].clientX; moveu = 0;
+  };
   ui.ontouchmove = (e) => {
-    if (xAnt === null || !colocado) return;
+    if (!colocado) return;
+    const g = grupo.getObjectByName("giro"); if (!g) return;
+    if (e.touches.length >= 2 && angAnt !== null) { const a = angulo(e); let d = a - angAnt; if (d > Math.PI) d -= 2 * Math.PI; if (d < -Math.PI) d += 2 * Math.PI; angAnt = a; g.rotation.y -= d; return; }
+    if (xAnt === null) return;
     const x = e.touches[0].clientX, dx = x - xAnt; xAnt = x; moveu += Math.abs(dx);
-    const g = grupo.getObjectByName("giro"); if (g) g.rotation.y += dx * 0.012;
+    g.rotation.y += dx * 0.012;
   };
   ui.ontouchend = (e) => {
+    if (e.touches.length < 2) angAnt = null;
     if (xAnt === null) return; xAnt = null;
     if (moveu < 8 && escolhendo && alvo.visible && pronto) colocar();
   };
@@ -137,8 +147,8 @@ async function iniciar(pedido, modeloP) {
     grupo.rotation.y = Math.atan2(p.x - grupo.position.x, p.z - grupo.position.z);
     grupo.visible = true; colocado = true; escolhendo = false; alvo.visible = false;
     lugar.hidden = false;
-    dica.textContent = "Arraste um dedo para girar · ande em volta para ver de perto";
-    clearTimeout(colocar.t); colocar.t = setTimeout(() => { if (sessao === s && !escolhendo) dica.style.opacity = "0"; }, 4500);
+    dica.textContent = "Gire com dois dedos · tamanho real · ande em volta para ver de perto";
+    clearTimeout(colocar.t); colocar.t = setTimeout(() => { if (sessao === s && !escolhendo) dica.style.opacity = "0"; }, 6000);
   }
   lugar.onclick = () => {
     escolhendo = true; dica.style.opacity = "1";

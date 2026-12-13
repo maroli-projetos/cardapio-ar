@@ -11,7 +11,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
 <script type="module" src="https://cdn.jsdelivr.net/npm/@google/model-viewer@3.5.0/dist/model-viewer.min.js"></script>
-<script type="module" src="ar-mesa.js?v=1"></script>
+<script type="module" src="ar-mesa.js?v=2"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js" defer></script>
 <script src="dados.js"></script>
 <style>
@@ -232,8 +232,8 @@ a { color: inherit; }
       </div>
     </div>
     <div class="palco">
-      <model-viewer id="mv-abertura" src="modelos/mini/foto-08.glb?v=7" data-completo="modelos/foto-08.glb?v=7" ios-src="modelos/foto-08.usdz?v=7" alt="Hambúrguer Abraham Lincoln em 3D" camera-controls touch-action="none" auto-rotate auto-rotate-delay="0" rotation-per-second="18deg"
-        environment-image="neutral" exposure="1.05" shadow-intensity="1.1" shadow-softness="0.9" camera-orbit="25deg 70deg 0.82m" max-camera-orbit="auto 86deg auto" camera-target="0m 0.05m 0m" field-of-view="26deg" interaction-prompt="none"
+      <model-viewer id="mv-abertura" src="modelos/mini/foto-08.glb?v=8" data-completo="modelos/foto-08.glb?v=8" ios-src="modelos/foto-08.usdz?v=8" alt="Hambúrguer Abraham Lincoln em 3D" camera-controls touch-action="none" auto-rotate auto-rotate-delay="0" rotation-per-second="18deg"
+        environment-image="neutral" exposure="1.05" shadow-intensity="1.1" shadow-softness="0.9" camera-orbit="25deg 70deg 0.82m" max-camera-orbit="auto 86deg auto" camera-target="0m 0.05m 0m" field-of-view="26deg" min-field-of-view="26deg" disable-pan interaction-prompt="none"
         ar ar-modes="scene-viewer webxr quick-look" ar-scale="fixed" ar-placement="floor">
         <button slot="ar-button" hidden></button>
       </model-viewer>
@@ -274,12 +274,12 @@ a { color: inherit; }
   <div class="caixa">
     <button class="fechar" id="f-fechar" type="button" aria-label="Fechar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
     <div class="vista">
-      <model-viewer id="mv-f" camera-controls max-camera-orbit="auto 86deg auto" touch-action="none" environment-image="neutral" exposure="1.05" shadow-intensity="1.1" shadow-softness="0.9" interaction-prompt="none"
+      <model-viewer id="mv-f" camera-controls disable-pan min-field-of-view="26deg" max-camera-orbit="auto 86deg auto" touch-action="none" environment-image="neutral" exposure="1.05" shadow-intensity="1.1" shadow-softness="0.9" interaction-prompt="none"
         field-of-view="26deg" ar ar-modes="scene-viewer webxr quick-look" ar-scale="fixed" ar-placement="floor">
         <button slot="ar-button" hidden></button>
       </model-viewer>
       <img id="f-foto" alt="" hidden>
-      <span class="dica-giro" id="f-dica">Arraste para girar · pinça para aproximar</span>
+      <span class="dica-giro" id="f-dica">Um dedo gira · dois dedos aproximam (até o tamanho real)</span>
     </div>
     <div class="info">
       <span class="kicker" id="f-cat"></span>
@@ -317,7 +317,7 @@ a { color: inherit; }
   const fmt = (v) => v.toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
   const cm = (v) => v.toLocaleString("pt-BR", { maximumFractionDigits: 1 }) + " cm";
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-  const VER = 7; // aumente quando trocar um modelo, para o celular não usar o arquivo antigo
+  const VER = 8; // aumente quando trocar um modelo, para o celular não usar o arquivo antigo
   const COM_USDZ = { includes: (m) => /^foto-|^lanche-3dgs$/.test(m) }; // modelos feitos por foto têm .usdz (fotos-3d/usdz.mjs)
   const tem3d = (it) => !!(it.modelo || it.variantes);
   const capa = (m) => `capas/${m}.webp`;
@@ -447,6 +447,22 @@ a { color: inherit; }
     if (atual) mostrarVariante();
   }).catch(() => {});
 
+  // ---------- zoom até o tamanho real ----------
+  // O lanche pode ser aproximado só até ficar do tamanho de verdade na tela (100%), nunca maior.
+  // Celular: ~160 pontos de tela por polegada; computador: ~96.
+  function tamanhoReal(mv) {
+    const ppp = (/Android|iPhone|iPad|iPod/i.test(navigator.userAgent) || navigator.maxTouchPoints > 1) ? 160 : 96;
+    const ajustar = () => {
+      const alt = mv.clientHeight; if (!alt) return;
+      const fov = (mv.getFieldOfView ? mv.getFieldOfView() : 26) * Math.PI / 180;
+      const r = (alt * 0.0254) / (2 * Math.tan(fov / 2) * ppp);
+      mv.setAttribute("min-camera-orbit", `auto auto ${r.toFixed(4)}m`);
+    };
+    mv.addEventListener("load", ajustar);
+    new ResizeObserver(ajustar).observe(mv);
+  }
+  tamanhoReal($("mv-abertura")); tamanhoReal($("mv-f"));
+
   // ---------- ficha 3D ----------
   const ficha = $("ficha"), mvF = $("mv-f");
   let atual = null, k = 0, ultimoFoco = null;
@@ -483,6 +499,7 @@ a { color: inherit; }
     ficha.classList.add("aberta"); ficha.setAttribute("aria-hidden", "false");
     document.body.style.overflow = "hidden";
     setTimeout(() => $("f-fechar").focus(), 50);
+    if (!$("mv-f").hidden) aviso("Um dedo gira · dois dedos aproximam até o tamanho real");
   }
   function fechar() {
     ficha.classList.remove("aberta"); ficha.setAttribute("aria-hidden", "true");
@@ -514,7 +531,7 @@ a { color: inherit; }
   function aviso(t) { const a = $("aviso"); a.textContent = t; a.classList.add("on"); clearTimeout(aviso.t); aviso.t = setTimeout(() => a.classList.remove("on"), 4200); }
   const celular = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
   function arCom(mv) {
-    // Android com WebXR: realidade aumentada própria (gira com um dedo); senão, o visualizador do celular
+    // Android com WebXR: realidade aumentada própria (gira com dois dedos); senão, o visualizador do celular
     const xr = window.AR_MESA;
     // a abertura mostra a versão leve; na mesa vai sempre o modelo completo
     const completo = mv.dataset.completo || mv.src;
@@ -522,7 +539,7 @@ a { color: inherit; }
       xr.falhou = () => aviso("Não deu para abrir a câmera. Tente de novo apontando para uma mesa bem iluminada.");
       xr.abrir(completo); return true;
     }
-    if (mv.canActivateAR) { if (mv.dataset.completo && mv.src !== completo) mv.src = completo; mv.activateAR(); return true; }
+    if (mv.canActivateAR) { aviso("Na mesa: gire o lanche com dois dedos"); if (mv.dataset.completo && mv.src !== completo) mv.src = completo; mv.activateAR(); return true; }
     return false;
   }
   $("f-ar").onclick = () => {
