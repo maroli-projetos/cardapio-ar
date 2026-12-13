@@ -25,6 +25,14 @@ http.createServer((req, res) => {
     });
     return;
   }
+  // usado só pela página usdz.html, para salvar o arquivo de realidade aumentada do iPhone (modelos/<id>.usdz)
+  if (req.method === 'POST' && req.url.startsWith('/salvar-usdz/')) {
+    const id = req.url.slice('/salvar-usdz/'.length).replace(/[^a-z0-9-]/g, '');
+    const partes = [];
+    req.on('data', (c) => partes.push(c));
+    req.on('end', () => { fs.writeFileSync(path.join(raiz, 'modelos', id + '.usdz'), Buffer.concat(partes)); res.writeHead(200); res.end('ok'); });
+    return;
+  }
   let p = decodeURIComponent(new URL(req.url, 'http://x').pathname);
   if (p.endsWith('/')) p += 'index.html';
   const f = path.join(raiz, p);

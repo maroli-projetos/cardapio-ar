@@ -29,16 +29,21 @@ for (const id of ids) {
   // mesmo ângulo e a MESMA distância real dos lanches desenhados (0,354 m — o visualizador afasta a câmera
   // sozinho conforme o tamanho do modelo, então a trava é liberada só aqui), mirando no lanche
   mv.setAttribute('min-camera-orbit', med[id].foto ? 'auto auto 0m' : 'auto auto auto');
+  mv.setAttribute('max-camera-orbit', med[id].foto ? 'auto auto 5m' : 'auto auto auto');
   if (med[id].foto) {
     const a = med[id].alvo || { x: 0, y: 0.065, z: 0 };
-    mv.setAttribute('camera-target', `${a.x}m ${a.y - 0.01}m ${a.z}m`);
-    mv.setAttribute('camera-orbit', `28deg 74deg 0.354m`);
+    // lanches escaneados com tábua (foto-NN): afasta conforme a tábua, para caber o lanche inteiro
+    const longe = /^foto-/.test(id) ? Math.max(0.6, Math.max(d.x, d.z) * 3.0, d.y * 5.6) : 0.354;
+    mv.setAttribute('camera-target', `${a.x}m ${/^foto-/.test(id) ? a.y * 0.75 : a.y - 0.01}m ${a.z}m`);
+    mv.setAttribute('camera-orbit', `28deg 70deg ${longe}m`);
   }
   await mv.updateComplete;
   mv.jumpCameraToGoal();
   await new Promise((r) => setTimeout(r, 150));
   mv.jumpCameraToGoal();
   await new Promise((r) => setTimeout(r, 1200));
+  mv.jumpCameraToGoal();
+  await new Promise((r) => setTimeout(r, 600));
   const blob = await mv.toBlob({ mimeType: 'image/webp', qualityArgument: 0.86, idealAspect: false });
   await fetch('salvar-capa/' + id, { method: 'POST', body: blob });
   st.textContent = `${++n}/${ids.length} ${id}`;

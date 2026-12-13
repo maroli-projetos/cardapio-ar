@@ -217,7 +217,7 @@ a { color: inherit; }
     <div>
       <span class="kicker">Cardápio em realidade aumentada</span>
       <h1 class="display" id="titulo">Veja o lanche na sua mesa <em>antes de pedir.</em></h1>
-      <p class="lead">Cada hambúrguer e cada porção do Lincoln em 3D, no tamanho real. Gire com o dedo, compare 500 g com 1 kg e coloque o prato na mesa pela câmera do celular.</p>
+      <p class="lead">Os hambúrgueres mais pedidos do Lincoln em 3D, no tamanho real. Gire com o dedo e coloque o lanche na mesa pela câmera do celular.</p>
       <div class="botoes">
         <button class="btn btn-acc" type="button" id="ar-abertura">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 7.5v9L12 21l8-4.5v-9L12 3Z"/><path d="m4 7.5 8 4.5 8-4.5M12 12v9"/></svg>
@@ -227,7 +227,7 @@ a { color: inherit; }
       </div>
     </div>
     <div class="palco">
-      <model-viewer id="mv-abertura" src="modelos/lanche-3dgs.glb?v=3" ios-src="modelos/lanche-3dgs.usdz?v=3" alt="Hambúrguer Abraham Lincoln em 3D" camera-controls touch-action="pan-y" auto-rotate auto-rotate-delay="0" rotation-per-second="18deg"
+      <model-viewer id="mv-abertura" src="modelos/foto-08.glb?v=4" ios-src="modelos/foto-08.usdz?v=4" alt="Hambúrguer Abraham Lincoln em 3D" camera-controls touch-action="pan-y" auto-rotate auto-rotate-delay="0" rotation-per-second="18deg"
         environment-image="neutral" exposure="1.05" shadow-intensity="1.1" shadow-softness="0.9" camera-orbit="25deg 70deg 0.82m" max-camera-orbit="auto 86deg auto" camera-target="0m 0.05m 0m" field-of-view="26deg" interaction-prompt="none"
         ar ar-modes="scene-viewer webxr quick-look" ar-scale="fixed" ar-placement="floor" disable-zoom>
         <button slot="ar-button" hidden></button>
@@ -260,7 +260,7 @@ a { color: inherit; }
     </div>
     <div>
       <p><b>Sobre os modelos 3D</b></p>
-      <p>Os pratos em 3D são ilustrações feitas a partir da descrição de cada item, com medidas reais de pão, carne e travessa. A montagem de verdade pode variar um pouco.</p>
+      <p>Os lanches em 3D foram feitos a partir de fotos de lanches de verdade, em tamanho real. A montagem do seu pedido pode variar um pouco.</p>
     </div>
   </div>
 </footer>
@@ -312,8 +312,8 @@ a { color: inherit; }
   const fmt = (v) => v.toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
   const cm = (v) => v.toLocaleString("pt-BR", { maximumFractionDigits: 1 }) + " cm";
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-  const VER = 3; // aumente quando trocar um modelo, para o celular não usar o arquivo antigo
-  const COM_USDZ = ["lanche-3dgs"];
+  const VER = 4; // aumente quando trocar um modelo, para o celular não usar o arquivo antigo
+  const COM_USDZ = { includes: (m) => /^foto-|^lanche-3dgs$/.test(m) }; // modelos feitos por foto têm .usdz (fotos-3d/usdz.mjs)
   const tem3d = (it) => !!(it.modelo || it.variantes);
   const varDe = (it, k) => it.variantes ? it.variantes[k || 0] : { preco: it.preco, modelo: it.modelo };
 
@@ -367,8 +367,7 @@ a { color: inherit; }
   };
   let html = `<section class="secao" id="mais-pedidos" aria-labelledby="h-mp"><div class="wrap">
       <div class="secao-cab"><div><span class="kicker">Destaques</span><h2 class="display" id="h-mp">Os mais pedidos do Lincoln</h2></div></div>
-      <div class="grade">${window.MAIS_PEDIDOS.map((id) => cartao(porId[id])).join("")}</div>
-      <p style="margin-top:28px;text-align:center"><a class="btn" href="index.html">Ver o cardápio completo</a></p></div></section>`;
+      <div class="grade">${window.MAIS_PEDIDOS.map((id) => cartao(porId[id])).join("")}</div></div></section>`;
   if (false) // nesta versão só aparecem os mais pedidos
   for (const c of CATS) {
     const itens = ITENS.filter((i) => i.cat === c.id);
