@@ -9,7 +9,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
 <script type="module" src="https://cdn.jsdelivr.net/npm/@google/model-viewer@3.5.0/dist/model-viewer.min.js"></script>
+<script type="module" src="ar-mesa.js?v=1"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js" defer></script>
 <script src="dados.js"></script>
 <style>
@@ -109,6 +111,9 @@ a { color: inherit; }
 .card { position: relative; display: flex; flex-direction: column; background: var(--card); border: 1px solid var(--line); border-radius: 22px; overflow: hidden; box-shadow: var(--shadow); transition: transform .25s ease, border-color .25s ease; }
 .card:hover { transform: translateY(-3px); border-color: color-mix(in srgb, var(--accent) 45%, var(--line)); }
 .foto { position: relative; display: block; width: 100%; aspect-ratio: 16 / 12; padding: 0; border: 0; background: var(--stage); cursor: pointer; overflow: hidden; }
+.foto3d model-viewer { width: 100%; height: 100%; background: transparent; --poster-color: transparent; cursor: grab; }
+.foto .gire { position: absolute; right: 12px; bottom: 12px; display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px; border-radius: 999px; background: color-mix(in srgb, var(--bg) 70%, transparent); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); font-size: 12px; font-weight: 700; color: var(--ink); border: 1px solid var(--line); pointer-events: none; }
+.foto .gire svg { width: 14px; height: 14px; color: var(--accent); }
 .foto img { width: 100%; height: 100%; object-fit: contain; transform: scale(1.02); transition: transform .5s cubic-bezier(.2,.7,.2,1); }
 .card:hover .foto img { transform: scale(1.07); }
 .foto .tag3d { position: absolute; left: 12px; top: 12px; display: inline-flex; align-items: center; gap: 6px; padding: 5px 9px; border-radius: 999px; background: color-mix(in srgb, var(--bg) 70%, transparent); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--ink); border: 1px solid var(--line); }
@@ -227,9 +232,9 @@ a { color: inherit; }
       </div>
     </div>
     <div class="palco">
-      <model-viewer id="mv-abertura" src="modelos/foto-08.glb?v=4" ios-src="modelos/foto-08.usdz?v=4" alt="Hambúrguer Abraham Lincoln em 3D" camera-controls touch-action="pan-y" auto-rotate auto-rotate-delay="0" rotation-per-second="18deg"
+      <model-viewer id="mv-abertura" src="modelos/foto-08.glb?v=5" ios-src="modelos/foto-08.usdz?v=5" alt="Hambúrguer Abraham Lincoln em 3D" camera-controls touch-action="none" auto-rotate auto-rotate-delay="0" rotation-per-second="18deg"
         environment-image="neutral" exposure="1.05" shadow-intensity="1.1" shadow-softness="0.9" camera-orbit="25deg 70deg 0.82m" max-camera-orbit="auto 86deg auto" camera-target="0m 0.05m 0m" field-of-view="26deg" interaction-prompt="none"
-        ar ar-modes="scene-viewer webxr quick-look" ar-scale="fixed" ar-placement="floor" disable-zoom>
+        ar ar-modes="scene-viewer webxr quick-look" ar-scale="fixed" ar-placement="floor">
         <button slot="ar-button" hidden></button>
       </model-viewer>
       <div class="nome-palco"><b>Abraham Lincoln</b><span class="serif">Bacon e cebola caramelizada</span></div>
@@ -312,9 +317,10 @@ a { color: inherit; }
   const fmt = (v) => v.toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
   const cm = (v) => v.toLocaleString("pt-BR", { maximumFractionDigits: 1 }) + " cm";
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-  const VER = 4; // aumente quando trocar um modelo, para o celular não usar o arquivo antigo
+  const VER = 5; // aumente quando trocar um modelo, para o celular não usar o arquivo antigo
   const COM_USDZ = { includes: (m) => /^foto-|^lanche-3dgs$/.test(m) }; // modelos feitos por foto têm .usdz (fotos-3d/usdz.mjs)
   const tem3d = (it) => !!(it.modelo || it.variantes);
+  const capa = (m) => `capas/${m}.webp`;
   const varDe = (it, k) => it.variantes ? it.variantes[k || 0] : { preco: it.preco, modelo: it.modelo };
 
   // ---------- tema ----------
@@ -334,16 +340,22 @@ a { color: inherit; }
   $("rodape-info").textContent = L.horario + " · " + L.pedidoMin;
 
   // ---------- cartões ----------
+  const ICOGIRO = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 0 1 15.5-6.2L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-15.5 6.2L3 16"/><path d="M3 21v-5h5"/></svg>`;
   const ICO3D = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 7.5v9L12 21l8-4.5v-9L12 3Z"/><path d="m4 7.5 8 4.5 8-4.5M12 12v9"/></svg>';
   function cartao(it) {
     const v = varDe(it, 0);
     const extra = (it.tags || []).includes("novo") ? '<span class="tag-extra">Novidade</span>' : (it.tags || []).includes("vegetariano") ? '<span class="tag-extra">Vegetariano</span>' : "";
     const tam = it.variantes ? `<div class="tamanhos" role="group" aria-label="Tamanho de ${esc(it.nome)}">${it.variantes.map((x, k) => `<button type="button" data-k="${k}" aria-pressed="${k === 0}">${esc(x.rotulo)}</button>`).join("")}</div>` : "";
     return `<article class="card" data-id="${it.id}" data-k="0">
-      <button class="foto" type="button" aria-label="Abrir ${esc(it.nome)} em 3D">
-        <img src="capas/${v.modelo}.webp" alt="" loading="lazy" decoding="async" width="640" height="520">
+      ${/^foto-/.test(v.modelo) ? `<div class="foto foto3d" role="button" tabindex="0" aria-label="Abrir ${esc(it.nome)} em 3D">
+        <model-viewer src="modelos/mini/${v.modelo}.glb?v=${VER}" poster="capas/${v.modelo}.webp" alt="${esc(it.nome)} em 3D" loading="lazy" reveal="auto"
+          camera-controls touch-action="pan-y" disable-zoom disable-pan disable-tap interaction-prompt="none" auto-rotate auto-rotate-delay="1200" rotation-per-second="28deg"
+          camera-orbit="28deg 70deg 78%" max-camera-orbit="auto 86deg auto" field-of-view="24deg" environment-image="neutral" tone-mapping="neutral" exposure="1.05" shadow-intensity="1" shadow-softness="0.9"></model-viewer>
+        <span class="tag3d">${ICO3D} 3D · tamanho real</span><span class="gire">${ICOGIRO} Gire com o dedo</span>${extra}
+      </div>` : `<button class="foto" type="button" aria-label="Abrir ${esc(it.nome)} em 3D">
+        <img src="${capa(v.modelo)}" alt="" loading="lazy" decoding="async" width="640" height="520">
         <span class="tag3d">${ICO3D} 3D · tamanho real</span>${extra}
-      </button>
+      </button>`}
       <div class="corpo">
         <h3>${esc(it.nome)}</h3>
         <p class="sub serif">${esc(it.sub)}</p>
@@ -390,12 +402,18 @@ a { color: inherit; }
       const k = +tb.dataset.k; card.dataset.k = k;
       card.querySelectorAll(".tamanhos button").forEach((b) => b.setAttribute("aria-pressed", b === tb));
       const v = varDe(it, k);
-      card.querySelector(".foto img").src = `capas/${v.modelo}.webp`;
+      const im = card.querySelector(".foto img"); if (im) im.src = capa(v.modelo);
       card.querySelector(".preco").innerHTML = `<small>R$</small>${fmt(v.preco)}`;
       return;
     }
+    if (e.target.closest(".foto3d") && arrastou) return; // girou com o dedo: não abre a ficha
     if (e.target.closest(".foto, .ver")) abrir(it.id, +card.dataset.k || 0);
   });
+  // no card 3D, arrastar gira; só um toque (sem arrastar) abre a ficha
+  let ini = null, arrastou = false;
+  $("secoes").addEventListener("pointerdown", (e) => { if (e.target.closest(".foto3d")) { ini = [e.clientX, e.clientY]; arrastou = false; } }, true);
+  $("secoes").addEventListener("pointermove", (e) => { if (ini && Math.hypot(e.clientX - ini[0], e.clientY - ini[1]) > 8) arrastou = true; }, true);
+  $("secoes").addEventListener("keydown", (e) => { const f = e.target.closest && e.target.closest(".foto3d"); if (f && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); arrastou = false; f.click(); } });
   // bebidas, doces e outros itens da lista também abrem a ficha
   const abrirLinha = (e) => { const li = e.target.closest(".lista li.clicavel"); if (li) abrir(li.dataset.id, 0); };
   $("secoes").addEventListener("click", abrirLinha);
@@ -496,6 +514,12 @@ a { color: inherit; }
   function aviso(t) { const a = $("aviso"); a.textContent = t; a.classList.add("on"); clearTimeout(aviso.t); aviso.t = setTimeout(() => a.classList.remove("on"), 4200); }
   const celular = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
   function arCom(mv) {
+    // Android com WebXR: realidade aumentada própria (gira com um dedo); senão, o visualizador do celular
+    const xr = window.AR_MESA;
+    if (xr && xr.ok && mv.src) {
+      xr.falhou = () => aviso("Não deu para abrir a câmera. Tente de novo apontando para uma mesa bem iluminada.");
+      xr.abrir(mv.src); return true;
+    }
     if (mv.canActivateAR) { mv.activateAR(); return true; }
     return false;
   }
