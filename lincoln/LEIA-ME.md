@@ -11,7 +11,7 @@ Feito na mesma linha do projeto RAIZ (`..\raiz-original`).
   - `modelos\` — os 47 pratos em 3D (`.glb`)
   - `capas\` — as fotos de capa de cada prato
   - `medidas.json` — diâmetro e altura reais de cada prato
-  - `capas.html`, `grade.html`, `revisao.html` — páginas de apoio, não precisam ir para o site
+  - `capas.html` — página de apoio que gera as capas (só funciona com o servidor local)
 - `gerador\` — o código que monta os pratos em 3D
 - `servidor.mjs` — servidor local para testar
 

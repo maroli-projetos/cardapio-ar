@@ -32,11 +32,9 @@ e o construtor de hambúrguer por camadas.
 - O repositório ficou PÚBLICO para o Pages funcionar de graça.
 - Todo push na branch `main` atualiza o site sozinho em ~2 minutos.
 
-## Estado do cardápio (09/12/2026)
-- Todos os hambúrgueres e smash usam o mesmo modelo feito por foto: `lanche-3dgs` (o do Franklin Roosevelt).
-- Bebidas, cervejas, doces e molhos são clicáveis e têm foto (`lincoln/site/fotos/`, recortadas de prints do Anota AI).
-- O Anota AI bloqueia acesso automático (erro 403): fotos/preços novos só por print da usuária.
-- Camarão empanado (500 g e 1 kg com fritas) entrou só com foto, sem 3D. Salada Caesar em promoção: R$ 32.
+## Estado do cardápio (13/12/2026)
+- O site tem SÓ os 9 hambúrgueres feitos por foto (modelos/foto-NN.glb + .usdz + mini/). Modelos, capas, fotos de bebidas/doces e páginas de teste antigos foram apagados do site (continuam no histórico do git).
+- Regra: pão de cima = 11,5 cm de um lado ao outro, na parte mais larga; o resto acompanha (ver lincoln/LEIA-ME.md, medir-pao.mjs e escalar.mjs).
 
 ## Pendências (em 09/12/2026)
 - Testar a AR em Android e iPhone.
