@@ -25,6 +25,10 @@ e o construtor de hambúrguer por camadas.
 ## Fora do GitHub (grandes demais, só no PC original)
 - `lincoln/fotos-3d/original-3dgs.glb` (155 MB)
 - `ferramentas/cloudflared.exe` (baixar de novo do site da Cloudflare se precisar)
+- `lincoln/fotos-3d/novos/01-original.glb` (216 MB) e os escaneamentos brutos do KIRI em `Downloads\ARQ COMIDAS` (6 GB). Só servem para limpar de novo do zero; os 15 já limpos (`novos/NN-limpo.glb`) estão no GitHub.
+
+## Abrir em outro computador
+1. Instalar Git e Node.js. 2. `git clone https://github.com/maroli-projetos/cardapio-ar.git` em `C:\Users\<usuário>\projetos\`. 3. Em `lincoln/fotos-3d`: `npm install`. 4. Servidor local: `node lincoln/servidor.mjs` (porta 8766).
 
 ## Site publicado (GitHub Pages, desde 08/12/2026)
 - Completo: https://maroli-projetos.github.io/cardapio-ar/lincoln/site/
