@@ -232,7 +232,7 @@ a { color: inherit; }
       </div>
     </div>
     <div class="palco">
-      <model-viewer id="mv-abertura" src="modelos/mini/foto-08.glb?v=9" data-completo="modelos/foto-08.glb?v=9" ios-src="modelos/foto-08.usdz?v=9#checkoutTitle=Para%20girar%2C%20use%20dois%20dedos&checkoutSubtitle=Lanche%20no%20tamanho%20real&callToAction=Entendi" alt="Hambúrguer Abraham Lincoln em 3D" camera-controls touch-action="none" auto-rotate auto-rotate-delay="0" rotation-per-second="18deg"
+      <model-viewer id="mv-abertura" src="modelos/mini/foto-08.glb?v=10" data-completo="modelos/foto-08.glb?v=10" ios-src="modelos/foto-08.usdz?v=10#checkoutTitle=Para%20girar%2C%20use%20dois%20dedos&checkoutSubtitle=Lanche%20no%20tamanho%20real&callToAction=Entendi" alt="Hambúrguer Abraham Lincoln em 3D" camera-controls touch-action="none" auto-rotate auto-rotate-delay="0" rotation-per-second="18deg"
         environment-image="neutral" exposure="1.05" shadow-intensity="1.1" shadow-softness="0.9" camera-orbit="25deg 70deg 0.82m" max-camera-orbit="auto 86deg auto" camera-target="0m 0.05m 0m" field-of-view="26deg" min-field-of-view="26deg" disable-pan interaction-prompt="none"
         ar ar-modes="scene-viewer webxr quick-look" ar-scale="fixed" ar-placement="floor">
         <button slot="ar-button" hidden></button>
@@ -319,7 +319,7 @@ a { color: inherit; }
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   // faixa que aparece embaixo na câmera do iPhone (tocar em "Entendi" não faz nada)
   const AVISO_IPHONE = "#checkoutTitle=Para%20girar%2C%20use%20dois%20dedos&checkoutSubtitle=Lanche%20no%20tamanho%20real&callToAction=Entendi";
-  const VER = 9; // aumente quando trocar um modelo, para o celular não usar o arquivo antigo
+  const VER = 10; // aumente quando trocar um modelo, para o celular não usar o arquivo antigo
   const COM_USDZ = { includes: (m) => /^foto-|^lanche-3dgs$/.test(m) }; // modelos feitos por foto têm .usdz (fotos-3d/usdz.mjs)
   const tem3d = (it) => !!(it.modelo || it.variantes);
   const capa = (m) => `capas/${m}.webp`;

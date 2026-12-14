@@ -51,6 +51,8 @@ Depois de limpar um modelo novo, confira e acerte:
 2. Se não der 11,5: `node fotos-3d\escalar.mjs site\modelos\<id>.glb site\modelos\<id>.glb <11,5 ÷ medida>` (use ponto: ex. 0.925).
 3. Refaça a versão leve (`mini.mjs`), a do iPhone (`usdz.mjs`), atualize altura/tábua/alvo no medidas.json, refaça a capa e aumente `VER`.
 
+Acabamento embaixo da tábua (madeira limpa, mesma cor, para quem girar por baixo na aba Objeto do iPhone): `node fotos-3d\fundo.mjs <id>.glb <id>.glb` — rodar UMA vez por modelo, antes do mini.mjs e do usdz.mjs.
+
 Em 13/12/2026 os 9 hambúrgueres foram acertados assim (fatores em `fotos-3d\escalas-pao.txt`).
 
 ## Para a realidade aumentada funcionar no celular
